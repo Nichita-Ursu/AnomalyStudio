@@ -12,3 +12,6 @@
 !/build.sh
 !/AGENTS.md
 !/.gitattributes
+!/actors.js
+!/wheel.js
+!/stage.js
