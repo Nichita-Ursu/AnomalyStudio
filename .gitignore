@@ -15,3 +15,9 @@
 !/actors.js
 !/wheel.js
 !/stage.js
+!/ep02/
+!/ep02/index.html
+!/ep02/*.js
+!/ep02/mix.wav
+!/ep02/CREDITS.md
+/ep02/gsap.min.js

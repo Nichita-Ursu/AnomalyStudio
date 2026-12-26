@@ -3,6 +3,11 @@ run-name: Render ${{ inputs.mode }}
 on:
   workflow_dispatch:
     inputs:
+      episode:
+        type: choice
+        description: Episode
+        options: [krampus, ep02]
+        default: krampus
       mode:
         type: choice
         description: Build and verify animation
@@ -22,6 +27,7 @@ jobs:
     env:
       DO_NOT_TRACK: '1'
       HF_TELEMETRY_DISABLED: '1'
+      EPISODE: ${{ inputs.episode }}
       MODE: ${{ inputs.mode }}
     steps:
       - uses: actions/checkout@v6
@@ -58,6 +64,12 @@ jobs:
           Copy-Item "$modules\gsap\dist\gsap.min.js" .
           if ((Get-FileHash gsap.min.js).Hash -ne 'c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280') { throw 'GSAP mismatch' }
           "Install seconds: $(((Get-Date)-$start).TotalSeconds)"
+      - name: Stage selected episode in runner workspace
+        run: |
+          if ($env:EPISODE -eq 'ep02') {
+            Copy-Item ep02/index.html,ep02/*.js,ep02/mix.wav -Destination . -Force
+          }
+          Move-Item ep02 "$env:RUNNER_TEMP/ep02-source"
       - name: Validate composition
         shell: bash
         run: |
