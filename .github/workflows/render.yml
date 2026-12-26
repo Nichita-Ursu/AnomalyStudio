@@ -1,6 +1,9 @@
 name: Render
-run-name: Render ${{ inputs.mode }}
+run-name: Render ${{ github.event_name == 'push' && 'final' || inputs.mode }}
 on:
+  push:
+    branches: ['dot-visual-fixes']
+    paths: ['.github/workflows/render.yml']
   workflow_dispatch:
     inputs:
       mode:
@@ -16,13 +19,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/dot-visual-fixes'
     runs-on: windows-2025
     timeout-minutes: 100
     env:
       DO_NOT_TRACK: '1'
       HF_TELEMETRY_DISABLED: '1'
-      MODE: ${{ inputs.mode }}
+      MODE: ${{ github.event_name == 'push' && 'final' || inputs.mode }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -74,7 +77,7 @@ jobs:
         run: python verify.py "$env:MODE" "$env:RUNNER_TEMP/result/output.mp4"
       - uses: actions/upload-artifact@v7
         with:
-          name: video-${{ inputs.mode }}
+          name: video-${{ env.MODE }}
           path: ${{ runner.temp }}/result/
           compression-level: 0
           if-no-files-found: error

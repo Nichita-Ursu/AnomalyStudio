@@ -13,7 +13,23 @@ function glow(x,y,r,f){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(
 function txt(a,x,y,z,f=W,w=440,k=3){c.font=z+'px Impact';c.textAlign='center';c.lineWidth=k;c.strokeStyle=D;c.strokeText(a,x,y,w);c.fillStyle=f;c.fillText(a,x,y,w)}
 function mirror(fn){for(let i of [-1,1]){at(0,0,i,0,1);fn(i);end()}}
 function bell(x,y,s=1){at(x,y,s,.24*sin(12*t));oval(0,15,4,5,G,D);p([-9,-8,0,-14,9,-8,12,6,17,13,-17,13,-12,6],grad(-14,13,'#fff7b6','#b45a20',G));line([-12,7,12,7],G,2);end()}
-function basket(x,y,s,r=0){at(x,y,s,r);p([-56,-61,56,-61,38,59,-38,59],grad(-60,60,'#d58744','#602436'));for(let j=-3;j<=3;j++)line([j*14,-56,j*10,56],'#36162a',4);for(let j=0;j<11;j++){let y=j*10-52,a=51-j*1.5;line([-a,y,0,y+6,a,y],'#f7a353',2)}oval(0,-60,57,10,'#2e1726',G,4);end()}
+// The cavity/back lip and opaque foreground wall are separate occlusion layers.
+function basket(x,y,s,r=0,part='full'){
+ at(x,y,s,r)
+ if(part!=='front'){
+  oval(0,-60,57,10,'#2e1726',G,4)
+  p([-53,-60,-42,-69,42,-69,53,-60,38,55,-38,55],grad(-70,55,'#4f242c','#130c20'),D,2)
+  oval(0,-60,53,8,'#35212b',null)
+  c.beginPath();c.ellipse(0,-60,57,10,0,pi,2*pi);c.strokeStyle=G;c.lineWidth=4;c.stroke()
+ }
+ if(part!=='back'){
+  p([-56,-61,-43,-53,0,-50,43,-53,56,-61,38,59,-38,59],grad(-60,60,'#d58744','#602436'))
+  for(let j=-3;j<=3;j++)line([j*14,-48,j*10,56],'#36162a',4)
+  for(let j=0;j<11;j++){let Y=j*10-47,a=51-j*1.5;line([-a,Y,0,Y+6,a,Y],'#f7a353',2)}
+  c.beginPath();c.ellipse(0,-60,57,10,0,0,pi);c.strokeStyle=G;c.lineWidth=4;c.stroke()
+ }
+ end()
+}
 function bag(x,y,s,r=0){at(x,y,s,r);p([-15,-37,-23,-62,0,-54,19,-65,10,-33,38,-6,46,31,25,48,-29,44,-47,21,-38,-12],grad(-60,44,'#dac192','#947062','#442738'));line([-15,-35,11,-39,-12,-42,12,-44],G,3);line([-12,-31,-31,12,-23,32],'#f3c299',3);for(let i of [-1,1]){at(0,6,1,i*.83);rect(-3,-22,6,44,'#f7e3be');for(let k of [-1,1])for(let h of [-1,1])oval(k*3,h*22,4,4,'#f7e3be');end()}end()}
 function fir(x,y,s,h=0,r=0){
  at(x,y,s,r)
@@ -76,7 +92,18 @@ for(let j=0;j<5;j++){
 }
 glow(270,580,210,'#e09e9f24')
 }
-function chain(x,y,X,Y,h=0){let n=max(2,floor(Math.hypot(X-x,Y-y)/15));for(let i=0;i<n;i++){let q=i/n;at(x+q*(X-x),y+q*(Y-y)+sin(q*pi)*h,1,Math.atan2(Y-y+h*pi*cos(q*pi),X-x));oval(8,0,13,i%2?3:7,null,D,7);oval(8,0,13,i%2?3:7,null,i%2?'#7a85ab':'#e6ddeb',3);end()}}
+// Include both exact grip endpoints. Fixed time-dependent sag gives the
+// same result when HyperFrames seeks forward, backward or in parallel.
+function chain(x,y,X,Y,h=0){
+ const distance=Math.hypot(X-x,Y-y),n=max(2,Math.ceil((distance+abs(h)*.55)/15))
+ for(let i=0;i<=n;i++){
+  const q=i/n,dy=Y-y+h*pi*cos(q*pi)
+  at(x+q*(X-x),y+q*(Y-y)+sin(q*pi)*h,1,Math.atan2(dy,X-x))
+  const a=cl((distance+abs(h)*.55)/n/12)*10+2
+  oval(0,0,a,i%2?3:6.5,null,D,6);oval(0,0,a,i%2?3:6.5,null,i%2?'#7a85ab':'#e6ddeb',2.7)
+  end()
+ }
+}
 function wave(x,y,start){for(let i=0;i<4;i++){let q=((t-start)*1.35+i*.25)%1;oval(x,y,abs(q*330),abs(q*225),null,'rgba(125,255,255,'+(1-q)*.73+')',3)}glow(x,y,60,'#5feaffaa')}
 
 function draw(time){

@@ -67,11 +67,102 @@ function hornPoints(x,y,s,r=0,run=0){
  const b=(-44+2*breath+(i*80*sin(angle)-65*cos(angle))*.94)*abs(s)
  return [x+a*cos(r)-b*sin(r),y-abs(s)*lift+b*cos(r)+a*sin(r)]})
 }
-function actor(k,x,y,s,r=0,run=0,a=0,b=0,m=.5,targets=null){
+// Shared deterministic pose: drawing and props use the same local-to-stage transform.
+function posePoint(x,y,s,r,lift,px,py){
+ const X=px*s,Y=py*abs(s)
+ return [x+X*cos(r)-Y*sin(r),y-abs(s)*lift+X*sin(r)+Y*cos(r)]
+}
+function poseHinge(x0,y0,x1,y1,len,side){
+ const dx=x1-x0,dy=y1-y0,d=Math.hypot(dx,dy)||.001
+ const h=side*Math.sqrt(max(0,len*len-.25*d*d))/d
+ return [(x0+x1)*.5+dy*h,(y0+y1)*.5-dx*h]
+}
+function actorGeometry(k,args){
+ const [x,y,s,r=0,run=0,a=0,b=0,m=.5,targets=null]=args
  const K=k===0,S=k===1,Y=k===2,H=S?156:103,L=S?158:K?99:78,A=S?41:K?65:38
- const F=K?'#591a31':S?'#185072':'#223458',E=K?'#ff6844':S?'#7ceaff':'#95cfff'
- const {phase,breath:v,lift}=stance(k,run),u=cos(phase),sway=sin(phase-.78)*run
+ const {phase,breath:v,lift}=stance(k,run),sway=sin(phase-.78)*run
+ const world=(px,py)=>posePoint(x,y,s,r,lift,px,py)
+ const legs=[],arms=[]
+ for(const i of [-1,1]){
+  const cycle=((phase/(2*pi)+(i>0?.5:0))%1+1)%1
+  const stride=cycle<.5?1-4*cycle:-cos((cycle-.5)*2*pi)
+  const up=cycle<.5?0:sin(2*pi*(cycle-.5))**2
+  const hip=A*.46*i,ankle=A*.73*i+run*stride*L*.47
+  let depth=H+L*.94+lift-run*L*(.1+.43*up)
+  const angle=run*up*.39,w=A*.34
+  const vertices=K?[[-w,-8],[w*.8,-8],[w*1.25,14],[6,14],[1,3],[-3,14],[-w,14]]:
+   [[-w,-10],[w*.7,-10],[w,0],[w*1.65,5],[w*1.6,12],[-w,12]]
+  const points=()=>vertices.map(([px,py])=>world(ankle+px*cos(angle)-py*sin(angle),depth+px*sin(angle)+py*cos(angle)))
+  let sole=points(),point=sole.reduce((a,b)=>a[1]>=b[1]?a:b)
+  if(abs(s)>.001&&abs(r)<.78){
+   // Both stance soles share one floor plane, independent of x and torso
+   // tilt; the other sole follows the same plane minus its swing height.
+   // This removes the support switching/jump caused by rotating both legs
+   // around a raised shoulder. Large intentional falls stay uncorrected.
+   const baseline=y+abs(s)*(H+L*.94+(K?14:12)-run*L*.1)*cos(r)
+   const desired=baseline-abs(s)*run*L*.43*up
+   depth+=(desired-point[1])/(abs(s)*cos(r))
+   sole=points();point=sole.reduce((a,b)=>a[1]>=b[1]?a:b)
+  }
+  const [kx,ky]=poseHinge(hip,H,ankle,depth,L*.506,i*(1-run)+run)
+  legs.push({side:i,hip,ankle,depth,kx,ky,angle,w,sole,point,contact:run<.05||cycle<.5})
+ }
+ for(let i of [-1,1]){
+  const d=i<0?a:b,l=S?86:K?56:46,w=K?23:S?13:15
+  const sx=i*A,sy=14,angle=-i*(.25+d*.81+v*.04)+run*i*sin(phase+.92)*.54
+  const fore=angle-i*(.28+.09*sin(t*4)+d*.33)-run*.32
+  let ex=sx-l*sin(angle),ey=sy+l*cos(angle),wx=ex-l*sin(fore),wy=ey+l*cos(fore)
+  let handAngle=fore+i*.13
+  if(targets?.[i<0?0:1]){
+   const [tx,ty]=targets[i<0?0:1],dx=tx-x,dy=ty-y+abs(s)*lift
+   const gx=(dx*cos(r)+dy*sin(r))/s,gy=(dy*cos(r)-dx*sin(r))/abs(s)
+   // Solve the wrist, not the palm: compensate the grip offset before IK.
+   for(let j=0;j<4;j++){
+    wx=gx+12*sin(handAngle);wy=gy-12*cos(handAngle)
+    const dist=Math.hypot(wx-sx,wy-sy)
+    if(dist>2*l){wx=sx+(wx-sx)*2*l/dist;wy=sy+(wy-sy)*2*l/dist}
+    ;[ex,ey]=poseHinge(sx,sy,wx,wy,l,i)
+    handAngle=Math.atan2(ex-wx,wy-ey)
+   }
+  }
+  const grip=world(wx-12*sin(handAngle),wy+12*cos(handAngle))
+  arms.push({side:i,d,l,w,sx,sy,ex,ey,wx,wy,handAngle,grip})
+ }
+ return {root:[x,y],x,y,s,r,run,m,targets,K,S,Y,H,L,A,lift,v,sway,legs,feet:legs,arms}
+}
+function getHandPosition(k,args,side){return actorGeometry(k,args).arms.find(a=>a.side===side).grip}
+function drawActorHand(k,arm,grasp=false){
+ const K=k===0,S=k===1,Y=k===2,{side:i,d,w,wx,wy,handAngle}=arm
+ at(wx,wy,w/16,handAngle,1)
+ if(Y){
+  p([-12,-3,12,-3,15,13,8,24,-8,25,-15,17,-15,12,-20,6,-17,1],grad(0,23,'#ff7436','#902743'))
+  line([-10,3,10,3],G,3)
+ }else{
+  const skin=S?'#8bdedb':'#a6293c',curl=grasp?.34:d>.7?.25:.06
+  p([-12,-3,12,-3,15,12,9,21,-10,19,-15,7],skin,D,2)
+  p([-11,2,10,6,11,16,-8,16],'#40163566',null)
+  for(let j=-1.5;j<=1.5;j++){
+   let len=(grasp?11:17)-abs(j-.3)*3
+   at(j*6.4,14,1,-j*curl)
+   p([-3,0,3,0,3,len-5,0,len,-3,len-3],skin,D,1.4)
+   if(K)p([-3,len-4,3,len-5,4,len+2,0,len+11],G,D,1)
+   end()
+  }
+  at(-i*12,4,1,i*.8);p([-4,0,4,0,4,11,-2,16,-5,11],skin,D,1.4);end()
+ }
+ end()
+}
+function gripOverlay(k,args,side){
+ const g=actorGeometry(k,args)
+ at(g.x,g.y-abs(g.s)*g.lift,g.s,g.r,abs(g.s))
+ drawActorHand(k,g.arms.find(a=>a.side===side),true)
+ end()
+}
+function actor(k,x,y,s,r=0,run=0,a=0,b=0,m=.5,targets=null){
  if(!s)return
+ const g=actorGeometry(k,[x,y,s,r,run,a,b,m,targets])
+ const {K,S,Y,H,L,A,v,lift,sway}=g
+ const F=K?'#591a31':S?'#185072':'#223458',E=K?'#ff6844':S?'#7ceaff':'#95cfff'
  at(x,y-abs(s)*lift,s,r,abs(s))
  function segment(x1,y1,x2,y2,w,f,detail=false){
   const length=Math.hypot(x2-x1,y2-y1)
@@ -82,23 +173,10 @@ function actor(k,x,y,s,r=0,run=0,a=0,b=0,m=.5,targets=null){
   if(detail)for(let j=0;j<3;j++)line([-w*.72,length-6-j*6,w*.78,length-6-j*6],K?G:E,2)
   end()
  }
- // Two-link pose with a fixed knee/elbow pole. Shorten or extend only along the bone.
- function hinge(x0,y0,x1,y1,len,side){
-  const dx=x1-x0,dy=y1-y0,d=Math.hypot(dx,dy)||.001
-  const h=side*Math.sqrt(max(0,len*len-.25*d*d))/d
-  return [(x0+x1)*.5+dy*h,(y0+y1)*.5-dx*h]
- }
- for(const i of [-1,1]){
-  const cycle=((phase/(2*pi)+(i>0?.5:0))%1+1)%1
-  const stride=cycle<.5?1-4*cycle:-cos((cycle-.5)*2*pi)
-  const up=cycle<.5?0:sin(2*pi*(cycle-.5))**2
-  const hip=A*.46*i, ankle=A*.73*i+run*stride*L*.47
-  const depth=H+L*.94+lift-run*L*(.1+.43*up)
-  const [kx,ky]=hinge(hip,H,ankle,depth,L*.506,i*(1-run)+run)
+ for(const {side:i,hip,ankle,depth,kx,ky,angle,w} of g.legs){
   segment(hip,H,kx,ky,A*.37,i<0?'#171630':F)
   segment(kx,ky,ankle,depth,A*.32,i<0?'#241631':F,true)
-  at(ankle,depth,1,run*up*.39)
-  const w=A*.34
+  at(ankle,depth,1,angle)
   if(K){
    p([-w,-8,w*.8,-8,w*1.25,14,6,14,1,3,-3,14,-w,14],grad(-8,14,'#772438','#190f21'),D,3)
    line([-w,-6,1,-2,w,-6],G,2)
@@ -146,20 +224,8 @@ function actor(k,x,y,s,r=0,run=0,a=0,b=0,m=.5,targets=null){
  at(0,-44+v*2,S?.86:K?.94:.73,v*.028+(Y?-.11*m:0))
  head(k,m)
  end()
- for(let i of [-1,1]){
-  const d=i<0?a:b,l=S?86:K?56:46,w=K?23:S?13:15
-  const sx=i*A,sy=14,angle=-i*(.25+d*.81+v*.04)+run*i*sin(phase+.92)*.54
-  const fore=angle-i*(.28+.09*sin(t*4)+d*.33)-run*.32
-  let ex=sx-l*sin(angle),ey=sy+l*cos(angle),wx=ex-l*sin(fore),wy=ey+l*cos(fore)
-  let handAngle=fore+i*.13
-  if(targets){
-   const [tx,ty]=targets[i<0?0:1],dx=tx-x,dy=ty-y+abs(s)*lift
-   wx=(dx*cos(r)+dy*sin(r))/s
-   wy=(dy*cos(r)-dx*sin(r))/abs(s)
-   ;[ex,ey]=hinge(sx,sy,wx,wy,l,i)
-   handAngle=Math.atan2(ex-wx,wy-ey)
-   wx+=12*sin(handAngle);wy-=12*cos(handAngle)
-  }
+ for(const arm of g.arms){
+  const {side:i,w,sx,sy,ex,ey,wx,wy}=arm
   segment(sx,sy,ex,ey,w,F)
   if(K){
    at(sx,sy,i,0,1)
@@ -168,40 +234,34 @@ function actor(k,x,y,s,r=0,run=0,a=0,b=0,m=.5,targets=null){
    end()
   }
   segment(ex,ey,wx,wy,w*.86,F,true)
-  at(wx,wy,w/16,handAngle,1)
-  if(Y){
-   p([-12,-3,12,-3,15,13,8,24,-8,25,-15,17,-15,12,-20,6,-17,1],grad(0,23,'#ff7436','#902743'))
-   line([-10,3,10,3],G,3)
-  }else{
-   const skin=S?'#8bdedb':'#a6293c',curl=d>.7?.25:.06
-   p([-12,-3,12,-3,15,12,9,21,-10,19,-15,7],skin,D,2)
-   p([-11,2,10,6,11,16,-8,16],'#40163566',null)
-   for(let j=-1.5;j<=1.5;j++){
-    let len=(targets?11:17)-abs(j-.3)*3
-    at(j*6.4,14,1,-j*curl)
-    p([-3,0,3,0,3,len-5,0,len,-3,len-3],skin,D,1.4)
-    if(K)p([-3,len-4,3,len-5,4,len+2,0,len+11],G,D,1)
-    end()
-   }
-   at(-i*12,4,1,i*.8);p([-4,0,4,0,4,11,-2,16,-5,11],skin,D,1.4);end()
-  }
-  end()
+  drawActorHand(k,arm,!!targets)
+
  }
  end()
 }
+function dogGeometry(args){
+ const [x,y,s,sleep=false,run=1]=args
+ const pace=t*15.5,speed=sleep?0:run,lift=speed*(1-cos(pace*2))*3,base=sleep?14:0
+ const feet=[]
+ for(const layer of [-1,1])for(const i of [-1,1]){
+  const off=pace+layer*pi/2+i*.94,px=i*31+layer*6
+  const step=sin(off)*speed,ankle=px+step*18+(sleep?10:5)
+  const foot=31-base+lift-max(0,cos(off))*speed*16
+  const sole=[[ankle-6,foot-4],[ankle+5,foot-4],[ankle+12,foot],[ankle+9,foot+4],[ankle-6,foot+4]].map(([X,Y])=>[x+s*X,y+(base-lift+Y)*abs(s)])
+  const point=sole.reduce((a,b)=>a[1]>=b[1]?a:b)
+  feet.push({layer,side:i,px,step,ankle,foot,sole,point,contact:speed<.05||cos(off)<=0})
+ }
+ return {feet,pace,speed,lift,base}
+}
 function dog(x,y,s,sleep=false,run=1){
- const pace=t*15.5, speed=sleep?0:run, breathing=sin(3.1*t)
- const lift=speed*(1-cos(pace*2))*3, base=sleep?14:0
+ const {feet,pace,speed,lift,base}=dogGeometry([x,y,s,sleep,run]),breathing=sin(3.1*t)
  at(x,y+(base-lift)*abs(s),s,0,abs(s))
  const wag=sleep?breathing*2:sin(7.8*t)*12
  line([-37,-7,-66,-16+wag,-77,-39+wag],D,17)
  line([-37,-7,-66,-16+wag,-77,-39+wag],'#b95c34',10)
  line([-74,-33+wag,-78,-42+wag],'#fecc87',9)
  function paws(layer){
-  for(const i of [-1,1]){
-   const off=pace+layer*pi/2+i*.94,px=i*31+layer*6
-   const step=sin(off)*speed,ankle=px+step*18+(sleep?10:5)
-   const foot=31-base+lift-max(0,cos(off))*speed*16
+  for(const {side:i,px,step,ankle,foot} of feet.filter(f=>f.layer===layer)){
    const bone=[px,-3,px-i*(9+step*4),foot*.52,ankle,foot]
    const fur=layer===1?'#c96e38':'#703334'
    line(bone,D,15);line(bone,fur,10)
