@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: windows-2025
     timeout-minutes: 100
     env:
       DO_NOT_TRACK: '1'
@@ -32,31 +32,46 @@ jobs:
           node-version: '24'
       - uses: actions/cache@v5
         with:
-          path: ~/.npm/_cacache
-          key: linux-node24-hf-0.10.71-gsap-3.14.2
+          path: ${{ runner.temp }}/npm/_cacache
+          key: windows-node24-hf-0.10.71-gsap-3.14.2
       - name: Install dependencies
         run: |
-          set -eo pipefail
-          sudo apt-get update -qq
-          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core fonts-liberation ttf-mscorefonts-installer
-          fc-match Impact
-          google-chrome --version
-          npm install --prefix "$RUNNER_TEMP/hf" --no-audit --no-fund --prefer-offline hyperframes@0.10.71 gsap@3.14.2 puppeteer-core@25.10.0
-          echo "$RUNNER_TEMP/hf/node_modules/.bin" >> "$GITHUB_PATH"
-          echo "NODE_PATH=$RUNNER_TEMP/hf/node_modules" >> "$GITHUB_ENV"
-          cp "$RUNNER_TEMP/hf/node_modules/gsap/dist/gsap.min.js" .
-          echo 'c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280  gsap.min.js' | sha256sum -c -
-          echo "Install seconds: $SECONDS"
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $start = Get-Date
+          Get-CimInstance Win32_Processor | Select-Object Name,NumberOfLogicalProcessors
+          $os = Get-CimInstance Win32_OperatingSystem
+          $ram = [int]($os.FreePhysicalMemory/1024)
+          $disk = [int]((Get-Item $env:RUNNER_TEMP).PSDrive.Free/1MB)
+          $cpu = [Environment]::ProcessorCount
+          "CPU=$cpu total_KiB=$($os.TotalVisibleMemorySize) available_MiB=$ram disk_MiB=$disk"
+          "RAM_MIB=$ram" >> $env:GITHUB_ENV
+          "CPU_COUNT=$cpu" >> $env:GITHUB_ENV
+          "CHROME_PATH=C:\Program Files\Google\Chrome\Application\chrome.exe" >> $env:GITHUB_ENV
+          Get-Item C:\Windows\Fonts\impact.ttf
+          if (!(Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y --no-progress }
+          ffprobe -version
+          $modules = "$env:RUNNER_TEMP\hf\node_modules"
+          npm install --prefix "$env:RUNNER_TEMP\hf" --cache "$env:RUNNER_TEMP\npm" --no-audit --no-fund --prefer-offline hyperframes@0.10.71 gsap@3.14.2 puppeteer-core@25.10.0
+          "$modules\.bin" >> $env:GITHUB_PATH
+          "NODE_PATH=$modules" >> $env:GITHUB_ENV
+          Copy-Item "$modules\gsap\dist\gsap.min.js" .
+          if ((Get-FileHash gsap.min.js).Hash -ne 'c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280') { throw 'GSAP mismatch' }
+          "Install seconds: $(((Get-Date)-$start).TotalSeconds)"
       - name: Validate composition
+        shell: bash
         run: |
-          hyperframes render --help
+          set -euo pipefail
           hyperframes lint
-          python3 preflight.py | tee "$RUNNER_TEMP/check"
-          echo "DURATION=$(tail -1 "$RUNNER_TEMP/check")" >> "$GITHUB_ENV"
+          python preflight.py | tee check.txt
+          duration=$(tail -1 check.txt | tr -d '\r')
+          [[ "$duration" =~ ^[0-9]+([.][0-9]+)?$ ]]
+          echo "DURATION=$duration" >> "$GITHUB_ENV"
       - name: Render and mux
+        shell: bash
         run: bash build.sh
       - name: Test MP4 and extract frames
-        run: python3 verify.py "$MODE" "$RUNNER_TEMP/result/output.mp4"
+        run: python verify.py "$env:MODE" "$env:RUNNER_TEMP/result/output.mp4"
       - uses: actions/upload-artifact@v7
         with:
           name: video-${{ inputs.mode }}

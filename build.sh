@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-lscpu | head -25
-free -h
-df -h "$RUNNER_TEMP"
-cpu=$(nproc)
-ram=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
+RUNNER_TEMP=$(cygpath -u "$RUNNER_TEMP")
+cpu=$CPU_COUNT
+ram=$RAM_MIB
 disk=$(df -Pm "$RUNNER_TEMP" | awk 'END{print $4}')
 workers=$(printf '%s\n' 4 "$cpu" "$(((ram-1600)/2000))" "$((disk/1024))" | sort -n | head -1)
 (( workers >= 1 && disk >= 3000 )) || exit 1
