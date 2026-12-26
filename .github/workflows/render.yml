@@ -1,0 +1,66 @@
+name: Render
+run-name: Render ${{ inputs.mode }}
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Build and verify animation
+        required: true
+        options: [preview, draft, final]
+        default: preview
+permissions:
+  contents: read
+concurrency:
+  group: animation
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      DO_NOT_TRACK: '1'
+      HF_TELEMETRY_DISABLED: '1'
+      MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/cache@v5
+        with:
+          path: ~/.npm/_cacache
+          key: linux-node24-hf-0.10.71-gsap-3.14.2
+      - name: Install dependencies
+        run: |
+          set -eo pipefail
+          sudo apt-get update -qq
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core fonts-liberation ttf-mscorefonts-installer
+          fc-match Impact
+          google-chrome --version
+          npm install --prefix "$RUNNER_TEMP/hf" --no-audit --no-fund --prefer-offline hyperframes@0.10.71 gsap@3.14.2 puppeteer-core@25.10.0
+          echo "$RUNNER_TEMP/hf/node_modules/.bin" >> "$GITHUB_PATH"
+          echo "NODE_PATH=$RUNNER_TEMP/hf/node_modules" >> "$GITHUB_ENV"
+          cp "$RUNNER_TEMP/hf/node_modules/gsap/dist/gsap.min.js" .
+          echo 'c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280  gsap.min.js' | sha256sum -c -
+          echo "Install seconds: $SECONDS"
+      - name: Validate composition
+        run: |
+          hyperframes render --help
+          hyperframes lint
+          python3 preflight.py | tee "$RUNNER_TEMP/check"
+          echo "DURATION=$(tail -1 "$RUNNER_TEMP/check")" >> "$GITHUB_ENV"
+      - name: Render and mux
+        run: bash build.sh
+      - name: Test MP4 and extract frames
+        run: python3 verify.py "$MODE" "$RUNNER_TEMP/result/output.mp4"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: video-${{ inputs.mode }}
+          path: ${{ runner.temp }}/result/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2

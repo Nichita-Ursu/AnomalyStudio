@@ -1,0 +1,14 @@
+*
+!/.gitignore
+!/index.html
+!/mix.wav
+!/verify.py
+!/.github/
+!/.github/workflows/
+!/.github/workflows/render.yml
+!/preflight.py
+!/preflight.cjs
+!/render.ps1
+!/build.sh
+!/AGENTS.md
+!/.gitattributes
