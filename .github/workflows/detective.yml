@@ -1,0 +1,48 @@
+name: DetectiveStudio • Дело 17
+on:
+  push:
+    branches: [detective-studio/demo]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CHROME: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare runner
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-liberation fonts-dejavu-core
+          for f in studio/*.js render.mjs; do node --check "$f"; done
+      - name: Preview
+        run: |
+          node render.mjs check front three back model 0 0.27 0.53 1.25 4.6 5.2 6.55 7.48 8.4 9.8 11 12.3 12.9 13.8 15.6 17.2 17.33 18.5 19.4 20.45 20.9 21.35 22.2
+          ffmpeg -loglevel error -pattern_type glob -i 'renders/frames/check-*.png' -vf 'scale=180:320,tile=6x5' -frames:v 1 renders/phases.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames
+          path: |
+            renders/frames
+            renders/phases.jpg
+          retention-days: 7
+      - name: Render and verify
+        run: |
+          node render.mjs movie
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,duration renders/test.mp4
+          test "$(ffprobe -v error -select_streams v -show_entries stream=nb_frames -of csv=p=0 renders/test.mp4)" = 690
+          ffmpeg -loglevel error -i renders/test.mp4 -vf "select='eq(n,102)+eq(n,199)+eq(n,330)+eq(n,548)+eq(n,639)',scale=324:576,tile=5x1" -frames:v 1 -q:v 2 renders/contact.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DetectiveStudio
+          path: |
+            renders/test.mp4
+            renders/contact.jpg
+          retention-days: 14
