@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><style>*{margin:0}canvas{display:block}</style><body><div data-composition-id="pulse" data-start="0" data-duration="96" data-width="1080" data-height="1920"><canvas width="1080" height="1920" id="art" ></canvas><audio id="soundtrack" data-start="0" data-track-index="1" data-duration="96" src="mix.wav"></audio></div><script src="gsap.min.js"></script><script src="hero.js"></script><script src="monsters.js"></script><script src="sets.js"></script><script src="wheel.js"></script><script src="stage.js"></script><script>
+const lines=[[0.1, "Красная рулетка выбирает твой кошмар!", 2.99], [3, "SCP-939. Со множеством голосов!", 6.88], [6.89, "Он может говорить как ты.", 8.69], [8.7, "А защищать тебя будет…", 10.335], [10.7, "SCP-049. Чумной доктор!", 13.995], [14.1, "Главное, не дай ему тебя полечить.", 16.485], [16.9, "Ночь. Ты в пустой больнице.", 19.185], [19.2, "На посту два датчика пульса.", 21.315], [21.5, "Оба на одном охраннике.", 22.97], [23.6, "Зачем ему два?", 24.96], [25.0, "Открой! Это я, охранник!", 26.87], [27.2, "О, хоть кто-то живой!", 28.85], [29.0, "Стой. Оба датчика на нуле.", 31.38], [31.6, "Тогда кто за дверью?", 33.205], [33.6, "Открой! Это я, охранник!", 35.47], [35.9, "Беги!", 36.68], [36.9, "Он несётся за тобой на четырёх лапах!", 39.27], [39.6, "До лифта метров десять!", 41.19], [41.6, "Ну же, закрывайся!", 43.28], [43.6, "Он просунул морду!", 45.02], [45.4, "Доктор тянет к нему руку…", 47.245], [47.5, "А вот это ты зря понюхал.", 49.415], [49.8, "Одно касание. И всё.", 51.71], [52.0, "Ты выдыхаешь.", 53.185], [53.4, "И тут из динамика…", 55.06], [55.3, "Открой! Это я, охранник!", 57.17], [57.6, "Погоди. Их двое?!", 59.49], [59.5, "Лифт едет вниз, в операционную.", 61.985], [62.2, "А там уже ждёт второй.", 63.93], [64.4, "Доктор достаёт из сумки…", 66.39], [66.4, "Резиновую утку?!", 68.01], [68.2, "Серьёзно? Это весь план?", 70.355], [70.4, "Он бросает её под стол.", 71.975], [72.4, "У него нет глаз. Он идёт на писк.", 75.155], [75.4, "Ты на цыпочках идёшь к выходу…", 77.68], [78.1, "И наступаешь на вторую.", 79.835], [80.2, "Прыжок!", 80.815], [81.3, "Прямо в ладонь доктора!", 83.085], [83.5, "Ты выбрался на крышу.", 84.915], [85.4, "Рассвет. Тишина.", 87.315], [87.4, "Доктор вдруг хватает тебя за рукав.", 89.65], [90.0, "И ты слышишь свой голос.", 92.01], [92.2, "Открой! Это я!", 93.415], [93.8, "Но ты молчишь.", 95.165]],c=art.getContext('2d',{alpha:false}),D='#0c0b21',W='#fbfcff',G='#ffcf73',B='#70faff',R='#ff5149',pi=Math.PI,{sin,cos,abs,floor,min,max}=Math
+let t,seed=7,rand=()=> (seed=seed*16807%2147483647)/2147483647,cl=x=>min(1,max(x,0)),ease=(a,d)=>gsap.parseEase('power2.inOut')(cl((t-a)/d)),hit=(a,d=.35)=>t<a?0:max(0,1-(t-a)/d)
+function at(x,y,s=1,r=0,h=s){c.save();c.translate(x,y);c.rotate(r);c.scale(s,h)}
+function end(){c.restore()}
+function fill(f,l,w){if(f){c.fillStyle=f;c.fill()}if(l&&w){c.strokeStyle=l;c.lineWidth=w;c.stroke()}}
+function p(a,f,l=D,w=2){c.beginPath();for(let i=0;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);if(f)c.closePath();fill(f,l,w)}
+function line(a,l,w=1){p(a,null,l,w)}
+function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function oval(x,y,a,b,f,l,w=1){c.beginPath();c.ellipse(x,y,a,b,0,0,pi*2);fill(f,l,w)}
+function grad(y,z,...a){let g=c.createLinearGradient(0,y,0,z);a.forEach((v,i)=>g.addColorStop(i/(a.length-1),v));return g}
+function glow(x,y,r,f){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,f);g.addColorStop(1,f.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g)}
+function txt(a,x,y,z,f=W,w=440,k=3){c.font=z+'px Impact';c.textAlign='center';c.lineWidth=k;c.strokeStyle=D;c.strokeText(a,x,y,w);c.fillStyle=f;c.fillText(a,x,y,w)}
+function mirror(fn){for(let i of [-1,1]){at(0,0,i,0,1);fn(i);end()}}
+function draw(time){
+ t=time;seed=7
+ c.setTransform(2,0,0,2,0,0);c.lineJoin='round';c.lineCap='round'
+ if(t<16.9)wheel(t>=8.7);else stage()
+ let chances=[[0,50],[3,9],[10.7,71],[14.2,43],[24.1,36],[27.2,50],[29,13],[33.6,4],[40,24],[43.7,2],[47.7,87],[55.3,33],[62.5,7],[66.5,3],[71.7,70],[79,1],[81.7,99],[87.8,41],[92.2,0]],idx=chances.findLastIndex(([s])=>s<=t),[st,val]=chances[idx],pr=chances[max(0,idx-1)][1],n=Math.round(pr+(val-pr)*ease(st,.65)),co=n<30?R:n<65?G:'#6cfcc7'
+p([82,79,458,79,476,112,458,146,82,146,64,112],'#090d21f0','#b59869',2);for(let i of [79,461])oval(i,112,3,3,co);txt('ШАНС ВЫЖИТЬ',228,115,30);txt(t>93.6?'??':n+'%',395,115,30,co)
+for(let j=0;j<10;j++){rect(96+j*35,124,32,9,'#34314d');rect(96+j*35,124,32*cl(n/10-j),9,co)}
+let idxLine=lines.findLastIndex(z=>z[0]<=t+.025)
+let [start,str,until]=lines[max(0,idxLine)],words=str.toUpperCase().split(' '),split=words.length===1?0:1
+c.font='37px Impact'
+const width=s=>c.measureText(s).width
+for(let j=1;j<words.length;j++){
+ const balance=n=>max(width(words.slice(0,n).join(' ')),width(words.slice(n).join(' ')))
+ if(balance(j)<balance(split))split=j
+}
+let last=words.pop(),rest=words.slice(split).join(' '),w=width(rest?rest+' ':''),l=width(last)
+c.save();c.globalAlpha=cl((t-start+.03)/.065)*cl((until-t)/.055)
+at(254,734+6*(1-ease(start,.14)),.96+.04*ease(start,.13))
+if(split)txt(words.slice(0,split).join(' '),0,-11,37,W,422,7)
+at(0,split?31:10,min(1,422/(w+l)),0,1)
+txt(rest,-l/2-3,0,37,W,1600,7);txt(last,w/2,0,37,t>66&&t<79?G:t>8.7&&t<16.9||t>45&&t<54||t>81&&t<90?B:'#ff6855',1600,7);end();end()
+c.restore()
+if(t>95.84)rect(0,0,540,960,'rgba(3,3,14,'+cl((t-95.84)*6.25)+')')}
+function burst(x,y,d){if(d<0)return;seed=15;for(let j=0;j<65;j++){let X=x+(rand()-.5)*620*d,Y=y-rand()*451*d+331*d*d;oval(X,Y,rand()*10,rand()*8,'#ddfaffcc')}}
+let clock={get time(){return 0},set time(v){draw(v)}}
+window.__timelines={pulse:gsap.timeline({paused:true}).to(clock,{time:96,duration:96,ease:'none'})};draw(0)
+</script>
