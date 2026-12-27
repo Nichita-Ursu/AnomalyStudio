@@ -24,8 +24,14 @@ jobs:
           for f in studio/*.js render.mjs; do node --check "$f"; done
       - name: Preview
         run: |
-          node render.mjs check front three back model 0 0.27 0.53 1.25 4.6 5.2 6.55 7.48 8.4 9.8 11 12.3 12.9 13.8 15.6 17.2 17.33 18.5 19.4 20.45 20.9 21.35 22.2
-          ffmpeg -loglevel error -pattern_type glob -i 'renders/frames/check-*.png' -vf 'scale=180:320,tile=6x5' -frames:v 1 renders/phases.jpg
+          node render.mjs check front three back model 0 0.27 0.53 1.25 4.6 5.2 6.55 7.48 7.71 7.86 8.4 9.8 11 12.3 12.9 13.8 15.6 17.2 17.33 18.5 19.4 20.45 20.9 21.35 22.2
+          mkdir -p local/sorted
+          i=0
+          for t in 0 0.27 0.53 1.25 4.6 5.2 6.55 7.48 7.71 7.86 8.4 9.8 11 12.3 12.9 13.8 15.6 17.2 17.33 18.5 19.4 20.45 20.9 21.35 22.2 front three back model; do
+            ln renders/frames/check-$t.png local/sorted/$i.png
+            i=$((i+1))
+          done
+          ffmpeg -loglevel error -i local/sorted/%d.png -vf 'scale=180:320,tile=5x6' -frames:v 1 -q:v 2 renders/phases.jpg
       - uses: actions/upload-artifact@v4
         with:
           name: frames

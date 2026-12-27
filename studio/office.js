@@ -122,7 +122,7 @@ function cabinetAction(t){
  },0,-.91);
  // hand on the left edge stays with cover through the arc
  let hx=385-194*reach+(ex-191)-59*release,hy=654+36*reach+(ey-690)-54*release;
- let elbowX=458-157*reach+165*u-19*release, elbowY=588-22*sin(a);
+ let elbowX=458-157*reach+165*u-19*release+74*sin(a), elbowY=588-38*sin(a);
  sleeve(x+113,y+52,elbowX,elbowY,33,31,false);
  sleeve(x-111,y+51,101,588,33,30,true);sleeve(101,588,128,645,30,20,true);
  at(163,660,.88,fingers,.32,.88);
@@ -159,7 +159,7 @@ function night(){
 function watcher(t){
  let s=smooth(t,1.07,1.87)-smooth(t,2.39,3.24);
  at(661-218*s,355+5*sin(t*10),.93,()=>{
- path("M-130 352L-116 183Q-110 141 -88 132L-44 108L-51 85L-65 77Q-63 55 -54 25Q-41 -9 1 -12Q54 -9 63 46L73 85L51 95L50 113L95 134Q120 145 124 180L151 356Z","#101c2a");
+ path("M-130 423L-116 183Q-110 141 -88 132L-44 108L-51 85L-65 77Q-63 55 -54 25Q-41 -9 1 -12Q54 -9 63 46L73 85L51 95L50 113L95 134Q120 145 124 180L151 425Z","#101c2a");
  path("M-65 76L-49 27Q-21 -14 18 -8L-13 5L-48 65L-15 102Z","#213144",null);
  path("M-48 105L5 139L-39 125L-102 149Z","#2a3d50",null)
  });
@@ -180,7 +180,7 @@ window.reaction=(ctx,t)=>{
  path("M0 23Q-1 1 22 0H171Q191 0 191 22V373H0Z",ramp(0,0,182,90,"#354353","#0e1521","#232d37"),"#060b13",5);
  path("M1 252V21Q2 1 23 1H167",null,"#92bbc6",3);
  oval(32,31,18,18,ink,"#4a515d",4);oval(32,31,10,10,"#091122","#0d1623");oval(26,26,4,4,"#6190a4");oval(67,33,7,7,"#d3c5b1");
- for(let i=0;i<4;i++)at(183+i*2,128+i*40,.97,()=>{
+ path("M193 124Q252 122 249 203L261 374H180L193 249Z","#975847");for(let i=0;i<4;i++)at(192+i*2,128+i*40,.97,()=>{
  path("M53 23Q50 2 31 -6L-9 -8Q-32 -6 -25 16Q-21 28 1 27L24 29L42 48Z",ramp(0,-6,0,32,"#ebbb8a","#bd8263","#713f37"));
  path("M-20 10Q-20 -3 -4 -2L3 0V16L-14 17Z","#f6c59d","#874d41")
  })
