@@ -166,7 +166,7 @@ function floor(u,t,ring){
  end()
 }
 
-function palm(d,t){
+function palm(d,t,short=false){
  tr(0,0,d,0,1)
  p('M-28 28L-36 -23L-40 -79Q-37 -91 -29 -83L-24 -52L-24 -102Q-18 -115 -10 -105L-7 -55L-3 -115Q3 -127 11 -115L10 -51L19 -98Q25 -107 33 -98L29 -31L41 -55Q54 -71 60 -57L40 -8L23 24L23 49H-27Z',g(-40,-83,44,-31,'#be7752','#ebb086','#a0624d'),ink,2.7)
  p('M-28 28L-35 -31L-22 -4L-9 7L5 19L23 15L20 44L-27 44Z','#793f35a3',null)
@@ -174,12 +174,64 @@ function palm(d,t){
  p(d>0?'M-16 -37L-6 -31L8 -59L6 -38L15 -42L7 -16L-3 -2L-4 -18L-19 -23ZM20 -86L28 -89L27 -71L20 -64ZM-21 -85L-14 -78L-15 -70L-20 -73Z':'M-22 -65L-17 -73L-3 -26L8 -32L1 -9L-7 -16L-11 0L-15 -21L-21 -18ZM26 -16L35 -33L37 -23L23 -7ZM2 -95L8 -87L4 -77Z','#882e2a',null)
  p('M-45 31L39 30L53 92L-58 92Z','#393136',ink)
  for(let j=0;j<9;j++)box(j*9-39,35,2,33,'#79554a')
+ if(short){end();return}
  p('M-48 65L49 62L84 261H-77Z',g(-52,75,59,75,'#492e2b','#91513a','#562f29'))
  line('M-39 73H42M-57 131L-28 139L-58 140','#ce8053',3)
  end()
 }
+// Each foot remains on its own world-space mark through the stance.
+function walking(x,y,h,u){
+ const k=h/300,phi=u*3.8
+ for(let j of [-1,1]){
+ let odd=j<0?1:0
+ let n=2*Math.floor((phi+odd)/2)-odd
+ function anchor(a){return [270+j*(27+7*a)+Math.max(0,1-a/2)*35,701+56*a+13*a*a]}
+ let [ax,ay]=anchor(n),[bx,by]=anchor(n+2)
+ let swing=sat(phi-n-1),lift=sin(swing*PI)**2,w=S(swing)
+ let tx=(ax+(bx-ax)*w-x)/k,foot=(ay+(by-ay)*w-y)/k
+ let ankle=foot-88-127*lift
+ let hip=93*j,kx=(hip+tx)*.5+j*(14+28*lift),ky=861+.52*(ankle-861)-57*lift
+ el(tx,foot,118-27*lift,22,'#0809127d')
+ function link(a,b,X,Y,r,R,lower){
+ let len=Math.hypot(X-a,Y-b)
+ tr(a,b,1,Math.atan2(a-X,Y-b));c.scale(1,len/400)
+ p('M-'+r+' 0Q0 -88 '+r+' 0L'+(R+4)+' 272L'+R+' 400Q0 449 -'+R+' 400L-'+(R+4)+' 278Z',g(-r,0,r,0,'#131b27','#384658','#182335'),ink,3)
+ line('M-52 40L-45 322','#526279',3)
+ p(lower?'M-61 273L42 328L-5 306L-54 335L29 363L-65 349Z':'M-71 193L58 278L-12 250L31 291L-68 248ZM-60 347L40 319L-24 372Z','#101825',null)
+ end()
+ }
+ link(hip,815,kx,ky,91,71,false);link(kx,ky,tx,ankle,68,61,true)
+ tr(tx,ankle,j,.08*j*lift,1)
+ p('M-53 -17L57 -17L69 19Q128 44 120 79Q93 99 -56 84L-66 42Z',v(0,84,'#413437','#261f26','#111523'),ink,4)
+ line('M-57 69Q64 84 119 66M-29 5L48 3M-24 16L58 13','#826959',4)
+ p('M1 32Q56 21 92 50L46 44Z','#54474a',null);end()
+ }
+}
+function arms(u,t,reveal){
+ for(let side of [-1,1]){
+ const lift=S(reveal,0,1)
+ const sx=side*177,sy=394+side*8*sin(12*u)
+ const ex=side*(244+27*lift+12*sin(12*u)*side),ey=709-35*lift+7*sin(11*u)
+ const wx=side*(148+22*lift),wy=678-221*lift+7*sin(t*3+side)
+ function sleeve(a,b,X,Y,r,q,lower){
+ let len=Math.hypot(X-a,Y-b)
+ tr(a,b,1,Math.atan2(a-X,Y-b));c.scale(1,len/304)
+ p('M-'+r+' 0 Q-'+r+' -89 0 -92Q'+r+' -90 '+r+' 0L'+(q+9)+' 198L'+q+' 209L'+(q+6)+' 224L'+q+' 306Q0 341 -'+q+' 306L-'+(q+6)+' 192Z',g(-r,0,r,0,'#492b2f','#99523c','#6d352d','#38222b'),ink,4)
+ p('M-57 138L41 188L-29 169L-10 194L-54 176ZM-38 227L43 185L39 215Z','#3d2228b0',null)
+ line('M-48 15L-42 125M-41 176L-20 185','#d28658',3)
+ if(lower){p('M-48 251H48V313H-48Z','#392c30',ink,3);for(let m=-40;m<=40;m+=10)line('M'+m+' 256v48','#83614e',2)}
+ end()
+ }
+ sleeve(sx,sy,ex,ey,73,66,false)
+ sleeve(ex,ey,wx,wy,68,45,true)
+ tr(wx,wy,1.02,side*(-.32+.52*lift))
+ c.translate(0,-37);palm(side,t,true);end()
+ }
+}
+
 function figure(x,y,h,u,t,reveal,shock){
  tr(x,y,h/300)
+ if(!shock)walking(x,y,h,u)
  p('M-239 880L-210 386Q-209 323 -91 284L-47 249H49L84 281Q198 306 210 358L241 890Z',g(-195,324,220,391,'#503136','#904e39','#69362c','#3e272c'),ink,4)
  p('M-53 245L-72 318L-13 449L71 317L49 234Z','#8c5141')
  p('M-67 305Q5 378 68 301L87 819H-102Z','#273039',ink)
@@ -193,7 +245,7 @@ function figure(x,y,h,u,t,reveal,shock){
  }
  face(0,0,300,false,.95,-.2+S(u,.3,.5)*.35,.72-.84*S(u,.07,.55),Math.max(0,1-abs(u-.36)*19),.07-.105*S(u))
  if(!shock){
- for(let d of [-1,1]){tr(d*133,619-101*reveal+9*sin(t*3+d),.94,.15*d);palm(d,t);end()}
+ arms(u,t,reveal)
  }
  end()
 }
@@ -208,8 +260,8 @@ function victim(){
  el(15,21,9,13,'#9e5d49',brown)
  line('M-44 2Q-32 11 -22 5M-31 34L-18 39',ink,3)
  p('M-113 44Q-72 41 -70 83L-103 147L-234 265L-270 229L-176 134Z','#76503e',ink,3)
- p('M-187 146L-149 177L-172 199L-208 164Z','#1e1a20',ink)
- p('M-187 154L-165 172L-177 183L-198 164Z','#302b26',gold,3)
+
+
  p('M-262 231L-238 259L-279 292L-287 291L-311 315L-359 315L-362 307L-339 294L-313 263Z','#b36f54')
  line('M-349 312L-319 304M-342 302L-316 294M-326 288L-307 278',brown,1.8)
  end()
@@ -234,13 +286,15 @@ window.hall=(ctx,shot,u,t)=>{
  end()
  }else if(shot==='recognize')figure(270,148-25*q,490+32*q,u,t,1,true)
  else{
- let x=346-78*q+7*sin(8*u),y=229-65*q+5*sin(11*u)
- figure(x,y,143+91*q,u,t,S(u,.31,.93),false)
+ let x=305-35*S(u,0,.69)+8*sin(12*u),y=236-54*q+6*cos(24*u)
+ figure(x,y,78+28*u+39*u*u,u,t,S(u,.18,.92),false)
  box(0,0,540,960,'rgba(11,19,33,'+(.56*(1-q))+')')
  }
  }
  end()
 }
 })();
+
+
 
 
