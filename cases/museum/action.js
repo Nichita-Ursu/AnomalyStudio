@@ -48,9 +48,9 @@ function screen(t,detail){
  for(let i=149;i<670;i+=4)box(0,i,540,1,'#06172145')
  box(0,148+((t*137)%515),540,3,'#dbfbff15')
  c.restore()
- oval(38,182,7,7,'#f45c49');txt('КАМЕРА  03',56,189,21,'#f5faf4')
- txt('ЗАЛ  № 2',494,189,20,'#e8fbff','right')
- txt('02:13:0'+(4+Math.floor(u)),34,642,23,'#e3fff5')
+ oval(64,182,7,7,'#f45c49');txt('КАМЕРА  03',81,189,21,'#f5faf4')
+ txt('ЗАЛ  № 2',466,189,20,'#e8fbff','right')
+ txt('02:13:0'+(4+Math.floor(u)),65,642,23,'#e3fff5')
  if(detail&&t>10.63&&u<1.47){
   c.beginPath();c.arc(x,y,34,0,PI*2*S(t,10.63,10.98));c.strokeStyle='#ffcd60';c.lineWidth=2.5;c.stroke()
  }
@@ -111,7 +111,7 @@ function reveal(t){
  if(t<17.72){
   guardScene(t,1,1)
   let d=S(t,17.37,17.72)
-  gem(c,308+22*d,242+244*d*d,39,t)
+  c.save();c.beginPath();c.rect(0,192,540,768);c.clip();gem(c,306+24*d,175+311*((t-17.37)/.35)**2,39,t);c.restore()
   return
  }
  at(240,475,1+.17*S(t,18.74,19.9),()=>{
@@ -135,7 +135,7 @@ function reveal(t){
 window.museum=(ctx,t)=>{
  c=ctx
  if(t<1.88)opening(t)
- else if(t<3.81)at(270,443,1.82+.38*S(t,1.88,3.81),()=>{c.translate(-270,-440);gallery(c,t,false)})
+ else if(t<3.81)at(270,400,1.82+.38*S(t,1.88,3.81),()=>{c.translate(-270,-440);gallery(c,t,false)})
  else if(t<6.33)screen(t,false)
  else if(t<9.02)guardScene(t,.44*(S(t,6.8,7.72)-S(t,7.84,8.95)),.54)
  else if(t<10.44)detective(t)
