@@ -6,7 +6,7 @@ on:
       episode:
         type: choice
         description: Episode
-        options: [krampus, ep02]
+        options: [krampus, ep02, ep03]
         default: krampus
       mode:
         type: choice
@@ -66,6 +66,10 @@ jobs:
           "Install seconds: $(((Get-Date)-$start).TotalSeconds)"
       - name: Stage selected episode in runner workspace
         run: |
+          if ($env:EPISODE -eq 'ep03') {
+            Copy-Item ep03/index.html,ep03/*.js,ep03/mix.wav -Destination . -Force
+          }
+          Move-Item ep03 "$env:RUNNER_TEMP/ep03-source"
           if ($env:EPISODE -eq 'ep02') {
             Copy-Item ep02/index.html,ep02/*.js,ep02/mix.wav -Destination . -Force
           }

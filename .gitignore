@@ -22,3 +22,9 @@
 !/ep02/CREDITS.md
 /ep02/gsap.min.js
 !/STYLE_GUIDE.md
+!/ep03/
+!/ep03/index.html
+!/ep03/*.js
+!/ep03/mix.wav
+!/ep03/CREDITS.md
+/ep03/gsap.min.js

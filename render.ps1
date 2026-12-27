@@ -43,7 +43,7 @@ function Invoke-RenderGitHub {
 
 if ($Action -in 'preview','draft','final') {
     if ($RunId -or $Mode) { throw 'Use -RunId and -Mode only with status, wait or download.' }
-    $choice = if ($Episode -eq 'ep02') { 'ep02' } else { 'krampus' }
+    $choice = if ($Episode -in 'ep02','ep03','krampus') { $Episode.ToLowerInvariant() } else { throw 'Unknown episode' }
     Invoke-RenderGitHub workflow run render.yml --ref main -f "mode=$Action" -f "episode=$choice"
     Write-Host "Requested $Action on remote main. https://$repo/actions/workflows/render.yml"
     return
