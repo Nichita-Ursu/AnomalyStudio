@@ -20,12 +20,12 @@ async function send(method,params={}){
  while(true){let obj=JSON.parse((await once(socket,'message'))[0].data);if(obj.id===id){if(obj.error)throw Error(obj.error.message);return obj.result}}
 }
 async function evaluate(expression){let r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value}
-await send('Page.navigate',{url:pathToFileURL(resolve('index.html')).href+'?render'+((mode==='hd'||mode==='movie')?'':'half')});
+await send('Page.navigate',{url:pathToFileURL(resolve(process.env.DS_CASE==='museum'?'cases/museum/index.html':'index.html')).href+'?render'+((mode==='hd'||mode==='movie')?'':'half')});
 for(let i=0;i<80;i++){if(await evaluate('!!window.__timelines'))break;await new Promise(ok=>setTimeout(ok,75))}
 console.log(await evaluate('[gsap.version,tl.duration(),canvas.width]'));
 if(mode==='movie'){
  encoder=spawn('ffmpeg',['-loglevel','error','-y','-f','image2pipe','-framerate','30','-vcodec','mjpeg','-i','-','-an','-pix_fmt','yuv420p','-c:v','libx264','-threads','2','-preset','veryfast','-crf','16','-movflags','+faststart','renders/test.mp4'],{stdio:['pipe','inherit','inherit'],windowsHide:true});
- for(let i=0;i<690;i++){let data=await evaluate((i?'tl.time('+i+'/30)':'draw(0)')+',canvas.toDataURL("image/jpeg",.967).split(",")[1]');if(!encoder.stdin.write(Buffer.from(data,'base64')))await once(encoder.stdin,'drain');if(i%150===0)console.log(i)}
+ const count=Math.round(30*await evaluate("tl.duration()"));for(let i=0;i<count;i++){let data=await evaluate((i?'tl.time('+i+'/30)':'draw(0)')+',canvas.toDataURL("image/jpeg",.967).split(",")[1]');if(!encoder.stdin.write(Buffer.from(data,'base64')))await once(encoder.stdin,'drain');if(i%150===0)console.log(i)}
  encoder.stdin.end();if((await once(encoder,'exit'))[0])throw Error('FFmpeg');
 }else for(let f of frames){
  let data=await evaluate((['front','three','back'].includes(f)?'c.fillStyle="#627682",c.fillRect(0,0,540,960),turnaround(c,"'+f+'")':f==='model'?'modelSheet(c)': 'draw('+Number(f)+')')+',canvas.toDataURL().split(",")[1]');

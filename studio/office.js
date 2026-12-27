@@ -186,4 +186,5 @@ window.reaction=(ctx,t)=>{
  })
  },.21-.18*lower);
 }
-})();
+window.suit=(ctx,x,y,s)=>{c=ctx;at(x,y,s,jacket)};})();
+
