@@ -1,16 +1,16 @@
-name: DetectiveStudio • Слепой двор 01
+name: DetectiveStudio • Фотограф · пробы
 on:
   push:
     branches: [detective-studio/demo]
 permissions:
   contents: read
 jobs:
-  render:
+  preview:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 6
     env:
-      DS_CASE: blind
       CHROME: /usr/bin/google-chrome
+      DS_CASE: photo-preview
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,40 +18,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Prepare runner
+      - name: Frames
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-liberation fonts-dejavu-core
-          for f in studio/*.js cases/blind/*.js render.mjs; do node --check "$f"; done
-      - name: Preview
-        run: |
-          node render.mjs check 1.58 4.74 7.32 9.16 11.68 14.23 17.81 21.45 24.21 27.18 30.49 32.6 34.72 37.55 39.77 41.33 43.2 45.99 48.51 51.78 55.07 58.05 61.3 64.94 67.42 68.53 70.7 72.96 76.19 79.2 81.89 84.47 86.69 88.7 90.48 92.02 94.09 96.42 98.71 100.54 102.68 104.92 107.87 111.45 66.8 67.6 97.9 112.15 97.4 97.65 98.05 98.45 99.01 99.46 62.8 65.9 68.26 68.76 60.18 95.8
-          mkdir -p local/sorted
-          i=0
-          for t in 1.58 4.74 7.32 9.16 11.68 14.23 17.81 21.45 24.21 27.18 30.49 32.6 34.72 37.55 39.77 41.33 43.2 45.99 48.51 51.78 55.07 58.05 61.3 64.94 67.42 68.53 70.7 72.96 76.19 79.2 81.89 84.47 86.69 88.7 90.48 92.02 94.09 96.42 98.71 100.54 102.68 104.92 107.87 111.45 66.8 67.6 97.9 112.15 97.4 97.65 98.05 98.45 99.01 99.46 62.8 65.9 68.26 68.76 60.18 95.8; do
-            ln renders/frames/check-$t.png local/sorted/$i.png
-            i=$((i+1))
-          done
-          ffmpeg -loglevel error -i local/sorted/%d.png -vf 'scale=180:320,tile=6x10' -frames:v 1 -q:v 2 renders/phases.jpg
+          for f in cases/photographer/*.js render.mjs; do node --check "$f"; done
+          node render.mjs check {0..15}
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image
+          board=Image.new("RGB",(1080,1920))
+          for i in range(16):
+              with Image.open(f"renders/frames/check-{i}.png") as frame:
+                  board.paste(frame.resize((270,480),Image.Resampling.LANCZOS), (270*(i%4),480*(i//4)))
+          board.save("renders/contact.jpg",quality=94)
+          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: frames
+          name: photo-studies
           path: |
-            renders/frames
-            renders/phases.jpg
-          retention-days: 7
-      - name: Render and verify
-        run: |
-          node render.mjs movie
-          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,duration renders/test.mp4
-          test "$(ffprobe -v error -select_streams v -show_entries stream=nb_frames -of csv=p=0 renders/test.mp4)" = 3386
-          ffmpeg -loglevel error -i renders/test.mp4 -vf "select='eq(n,35)+eq(n,440)+eq(n,723)+eq(n,2007)+eq(n,3078)',scale=324:576,tile=5x1" -frames:v 1 -q:v 2 renders/contact.jpg
-      - uses: actions/upload-artifact@v4
-        with:
-          name: DetectiveStudio
-          path: |
-            renders/test.mp4
             renders/contact.jpg
+            renders/frames
           retention-days: 14
-
-
