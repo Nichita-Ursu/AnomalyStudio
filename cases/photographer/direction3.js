@@ -12,7 +12,7 @@ function paper(stamp=false){
  w(stamp?'Пожар в детском доме «Маяк»':'Серов Антон, 16 лет',0,-122,23,ink,'serif')
  for(let j=0;j<18;j++)if(j<4||j>8)r(-164,-87+j*11,306+(j*7)%29,2,'#51484499')
  if(!stamp){r(-164,-34,330,36,'#e8b644ac');w('В момент возгорания спал.',0,-8,23,ink,'serif')}
- w('Следователь',-99,163,18,ink)
+ if(stamp){w('Прокуратура города',-18,167,20,ink);return} w('Следователь',-99,163,18,ink)
  p('M-6 155Q75 103 38 181Q-3 234 52 135Q88 76 65 165L94 140L89 163Q112 136 110 151Q145 168 175 138L63 178',null,'#303962',3)
  w('А. В. Крылов',97,209,18,'#303962')
 }
@@ -67,7 +67,13 @@ case 'books':{
  break}
 case 'fire':archive2(c,'burn',u,t);break
 case 'act':archive2(c,'eight',u,t);break
-case 'card':chiefCard();break
+case 'card':{
+ if(u<.49){
+ drawHotel(c,0,'photo',1,{foreground:false})
+ drawCast(c,'lida',273,941,746,1.2,'sit');drawHotelEdge(c);chairWear(c)
+ if(u>.29)r(0,0,540,960,'rgba(255,250,240,'+(.76*(1-S(u,.29,.45)))+')')
+ }else chiefCard()
+ break}
 case 'deal':{
  drawHotel(c,t,'wide',1);drawCast(c,'lida',362,1048,812,t,'fear')
  at(145+58*s,716-306*S(u,0,.45),1,()=>{
@@ -75,12 +81,12 @@ case 'deal':{
  for(let j=0;j<2;j++)if(u>.23+j*.33){r(-105,-129+123*j,211,99,j?'#386764':'#475465');w(j?'Кассета в «Маяке».':'Цена?',0,-75+123*j,19,'#ffffff')}
  thumb(-112,84,1)},-.2+.15*s);break}
 case 'record':{
- ruin2(c,t);at(270,400,1,()=>{r(-228,-153,456,304,ink);c.save();c.beginPath();c.rect(-211,-137,422,274);c.clip();at(-246,-323,.88,()=>rescue3(c,'knees',.37,t));c.restore();circle(-182,-104,9,'#ed4333');w('REC',-142,-99,16,'white');thumb(-190,72,1);thumb(197,73,1,-1)},.043*sin(4*t));break}
+ ruin2(c,t);at(270,400,1,()=>{r(-228,-153,456,304,ink);c.save();c.beginPath();c.rect(-211,-137,422,274);c.clip();at(-238,-690,1.59,()=>rescue3(c,'knees',.37,t));c.restore();circle(-182,-104,9,'#ed4333');w('REC',-142,-99,16,'white');thumb(-190,72,1);thumb(197,73,1,-1)},.043*sin(4*t));break}
 case 'aim':rescue3(c,'gun',u,t);break
 case 'question':case 'answer':{
  monitor();const q=name==='question'
  drawCast(c,'anton',q?350:259,q?1545:2690,q?1290:2470,t,'custody')
- if(q){r(0,588,540,361,'#44312d');vet(-4,2183,1992,'back');caseLetter(c,348,625,198,.07)}
+ if(q){r(0,588,540,361,'#44312d');vet(-4,2183,1992,'back');at(337,693-24*s,.53,()=>caseLetter(c,0,0,400),.08,.28)}
  else if(u>.55){intro20(c,'lab',S(u,.55,1),t);r(0,0,540,960,'#231b2660')}
  break}
 case 'arrest':{
@@ -90,7 +96,6 @@ case 'sentence':{
  monitor();drawCast(c,'anton',272,2181,1986,t,'custody');behindBars(s);r(0,516,540,81,'#101623ed');w('ПОЖИЗНЕННО',270,570,36,ivory,'serif');break}
 default:throw Error(name)
 }
-if(time<3.4){c.shadowBlur=7;c.shadowColor=ink;w('ХУДОЖЕСТВЕННАЯ ИСТОРИЯ',270,90,15,'#fff')}
+if(name==='tape'){w('ЗА ПОЛГОДА ДО ЭТОГО',270,110,21,ivory)} if(time<3.4){c.shadowBlur=7;c.shadowColor=ink;w('ХУДОЖЕСТВЕННАЯ ИСТОРИЯ',270,50,15,'#fff')}
 if(name==='driver'){c.shadowBlur=8;c.shadowColor=ink;w('ФОТОГРАФ',270,99,42,ivory,'serif');w('СЕРИЯ 3   /   ПОСЛЕДНИЙ СНИМОК',270,134,16)}
 }
-

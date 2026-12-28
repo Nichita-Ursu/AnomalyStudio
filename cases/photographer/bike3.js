@@ -107,9 +107,9 @@ window.bike3=function(c,shot,u,t){
   leg(1);leg(0)
   const ax=hipX+51-lift*26,ay=hipY-116
   const sw=sin(2*PI*phase)
-  link(ax+12,ay+4,ax+28-51*sw,ay+88,21,16,'#263b39','#586759')
+  if(shot!=='release'){link(ax+12,ay+4,ax+28-51*sw,ay+88,21,16,'#263b39','#586759')
   link(ax+28-51*sw,ay+88,ax+94-61*sw,ay+129-40*sw,15,11,'#263b39','#586759')
-  e(ax+98-61*sw,ay+132-40*sw,13,15,skin,ink)
+  at(ax+98-61*sw,ay+132-40*sw,1,()=>{p('M-11 -9L5 -11L15 -5L18 8L13 14L-6 13L-14 5Z',skin,ink,1.8);p('M-6 12L-6 7M2 13L2 7M9 13L9 8M-9 -4L5 -1',null,'#824630',1.2)})}
   at(hipX,hipY,1,()=>{
    p('M-38 5L-20 -64L17 -137L59 -150L89 -104L54 -39L30 17Z',g(-10,-72,78,-69,'#263a37','#536d56','#8a895d'),ink,2)
    p('M-36 -6L31 7M47 -48L25 -31L49 -35M-19 -60L9 -35',null,'#1d3332',5)
