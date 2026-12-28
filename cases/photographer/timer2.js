@@ -11,7 +11,7 @@ window.timer2=function(c,shot,u,t){
  function seated(q=1,fixed=false){
   const k=1-q,x=273-55*k,h=783
   const y=174-128*k+(fixed?0:1.6*sin(t*3))
-  oval(278,615,135,21,'#18121e70')
+  for(let j of [-1,1]){let a=x+j*54,b=273+j*59;p("M"+(a-43)+" "+(y+381)+"h86L"+(b+49)+" 615H"+(b-49)+"Z",g(a-50,0,a+51,0,"#101827","#354058","#172131"),ink,3)} oval(278,615,135,21,'#18121e70')
   for(let j of [-1,1]){
    
    at(273,620,j,()=>{

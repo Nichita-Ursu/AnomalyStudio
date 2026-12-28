@@ -13,11 +13,21 @@ function clipping(){
  p('M-215 -245L-28 -252L12 -244L209 -250L216 117L210 137L215 251L34 245L2 237L-5 247L-218 256Z',g(-200,-250,180,210,'#bfa782','#faedc6','#beac8f'),'#342829',2)
  w('ГОРОДСКОЙ ВЕСТНИК',0,-197,30,ink,'serif');r(-194,-185,388,3,ink)
  w('«МАЯК» ОТКРЫЛ ДВЕРИ',0,-140,28,'#7d322b','serif')
- r(-190,-117,380,241,'#534f49')
- for(let j=0;j<7;j++){r(-181+j*53,-108,43,85,'#9f9687');r(-178+j*53,-105,38,74,'#383638')}
- portrait(0,-93,8,1.3);portrait(7,94,8,1.3)
- p('M-177 119L-164 71L-123 62L-57 79L-27 120M176 119L164 72L128 64L57 82L32 122','#393432')
- p('M-152 111L-36 45L-12 42L11 61L-17 81L-71 120M132 114L45 67L19 69L6 93L82 121','#c6bba4',ink,2)
+ r(-190,-117,380,241,'#b2b0a4')
+ for(let j=0;j<9;j++){r(-190+j*44,-117,42,241,'#bdb5a2');r(-187+j*44,-111,36,215,'#ada794')}
+ r(-61,-103,122,226,'#e4dcca');r(-57,-98,114,216,'#585656');r(-7,-94,9,211,'#25242a')
+ r(-48,-81,93,36,'#343232');w('МАЯК',-1,-56,18,milk)
+ for(let [id,x] of [[0,-100],[7,100]]){
+   c.save();c.beginPath();c.rect(-187,-116,374,236);c.clip()
+   at(x,0,1,()=>{
+     c.save();c.beginPath();c.clip(new Path2D('M-52 0Q-46 -62 -18 -69Q12 -78 40 -53L54 -8L46 46L85 78L89 128L-83 126L-80 61L-49 40Z'))
+     at(0,-21,1.33,()=>intro20(c,'portrait',id,t));c.restore()
+     p('M-81 121L-77 55L-29 36L0 64L24 35L75 55L82 121Z',g(-75,0,67,0,'#28282a','#5a5956','#29272b'),ink)
+     p('M-18 37L0 68L20 35L1 113Z',milk)
+     p('M-31 39L-44 60L-24 62L-37 72L0 114L-28 51M32 40L43 63L26 64L36 72L0 115Z','#777268')
+   });c.restore()
+ }
+ p('M-159 107L-53 53L-20 83L-69 119L-163 119M138 104L57 62L39 91L72 118H147','#4b4845',ink,2);grip(6,55,.35,false,1,-.32);grip(2,84,.32,false,-1,.3)
  c.beginPath();c.arc(3,63,16,0,7);c.strokeStyle='#eed3a4';c.lineWidth=5;c.stroke();r(0,78,6,33,'#f5d9a1');r(3,99,12,9,'#f5d9a1')
  w('В. Орлов                  Н. Зимина',0,151,18,ink,'serif')
  for(let j=0;j<10;j++)for(let h=0;h<3;h++)r(-189+h*130,169+j*6,106+(j*7+h*5)%17,2,'#43342eba')
@@ -28,7 +38,7 @@ function mobile(x,y,k,fn,rot=0){
  p('M-152 -248Q-152 -276 -123 -276H123Q152 -276 152 -248V248Q152 276 123 276H-123Q-152 276 -152 248Z','#10151d','#76818a',4)
  r(-24,-264,48,4,'#757882');r(-139,-245,278,483,'#1e3140')
  c.save();c.beginPath();c.rect(-139,-245,278,483);c.clip();fn();c.restore()
- thumb(-124,93,1.03);thumb(133,137,.92,-1)
+ thumb(-124,93,1.03);if(name==='video')thumb(133,137,.92,-1)
  },rot)
 }
 function paper(x,y,k,flip=1){
@@ -45,7 +55,7 @@ function paper(x,y,k,flip=1){
  c.restore();thumb(-154*Math.abs(flip)-7,108,.89);thumb(154*Math.abs(flip)+7,123,.89,-1)
  },-.06+.035*sin(t*2))
 }
-if(i<10)timer2(c,name,u,t)
+if(name==='walk'&&u<.41)room20(c,'guards',u/.41,t);else if(name==='dust'&&u>.62)lens(270,493,1.85+.41*S(u,.62,.99),()=>timer2(c,name,u,t));else if(i<10)timer2(c,name,name==='walk'?(u-.41)/.59:u,t)
 else if('wake stacks burn six find missing unfold names eight list'.split(' ').includes(name))archive2(c,name,u,t)
 else if('drive gate hall canteen group hole ring'.split(' ').includes(name))orphan2(c,name,u,t)
 else switch(name){
@@ -56,7 +66,7 @@ case 'desk':{
 case 'spill':{
  desk();let z=S(u,.17,.93)
  at(277+42*sin(t*12)*(1-z),186+334*z,.73,clipping,.48-z*.77)
- at(254-321*z,191-134*z,1,()=>{portrait(0,0,0,2,.2);portrait(7,97,5,2,-.16);thumb(182,82,1,-1)},.18*sin(t*13));break}
+ at(254-321*z,191-134*z,1,()=>{portrait(0,0,0,2,.2);portrait(7,97,5,2,-.16);thumb(182,82,1.45,-1,-.09)},.18*sin(t*13));break}
 case 'keys':case 'may':{
  desk();let m=name==='may',z=m?1:s
  lens(m?351-171*S(u,0,.65):270+81*z,413-14*z,1+z*.62,()=>{at(270,401,1,clipping,-.037);thumb(462,575,1.3,-1)})
@@ -85,7 +95,7 @@ case 'request':case 'text':{
  for(let j=0;j<3;j++)for(let h=0;h<10;h++){r(-135+27*h,116+37*j,23,31,'#4a5d6b');w('ЙЦУКЕНГШЩЗФЫВАПРОЛДЖЯЧСМИТЬБЮ.'[j*10+h],-123+27*h,137+37*j,14)}
  },-.08+.05*s);thumb(381-98*S(u,.12,.35)+158*S(u,.46,.81),615-59*sin(Math.PI*u),1.28,-1);break}
 case 'pickup':{
- station(c);r(0,0,540,960,'#12263855');drawCast(c,'lida',317,812,517,t,'fear');drawCast(c,'chief',174,867,655,t);lens(190,309,1.3+1.21*s,()=>{station(c);drawCast(c,'lida',317,812,517,t,'fear');drawCast(c,'chief',174,867,655,t)})
+ room20(c,'empty',u,t);r(0,0,540,960,'#12263855');drawCast(c,'lida',317,812,517,t,'fear');drawCast(c,'chief',174,867,655,t);lens(190,309,1.3+1.21*s,()=>{room20(c,'empty',u,t);drawCast(c,'lida',317,812,517,t,'fear');drawCast(c,'chief',174,867,655,t)})
  for(let j=0;j<960;j+=5)r(0,j,540,1,'#09102050')
  w('КАМЕРА  03      06:17:0'+Math.floor(t),233,104,21,'#fff');break}
 case 'envelope':{
@@ -100,6 +110,8 @@ case 'flip':case 'last':{
  ruin2(c,t);paper(270,426,1.14,name==='last'?-1:Math.cos(Math.PI*S(u,.1,1)));break}
 default:throw Error(name)
 }
-if(time<3){c.shadowBlur=6;c.shadowColor=ink;w('ХУДОЖЕСТВЕННАЯ ИСТОРИЯ',270,96,15,'#fff')}
+if(name==='drive'&&u>.39){at(270,-55+226*S(u,.39,.57),1,()=>{r(-191,-46,382,96,'#172636f5');r(-191,-46,5,96,'#e1ad4b');w('ЛИДА',-122,-10,18,'#ffe7ac');w(u>.8?'Бывшая столовая':'Печатает…',0,27,27,'#fafafa')})}
+if(name==='walk'&&u<.62){w('ПОЛЧАСА НАЗАД',270,209,20,'#ffdca3')} if(time<3){c.shadowBlur=6;c.shadowColor=ink;w('ХУДОЖЕСТВЕННАЯ ИСТОРИЯ',270,96,15,'#fff')}
 if(name==='walk'){c.globalAlpha=S(u,0,.1)*(1-S(u,.86,1));c.shadowBlur=9;c.shadowColor=ink;w('ФОТОГРАФ',270,120,48,milk,'serif');w('СЕРИЯ 2   /   МЕСТО У ОКНА',270,154,17)}
 }
+

@@ -76,8 +76,8 @@ function wake(){
  r(403,427,42,123,ink);r(412,434,24,110,'#b9904f');r(323,479,109,16,'#d2aa6b')
  for(let X of [91,410])for(let Y of [116,198])e(X,Y,4,4,'#baa06e')
  },0,1)
- vet(43,1370,1038,'back')
- let m=sm(.24,.62),X=270-37*cos(u*12*PI)-210*m,Y=452+232*m
+ vet(43,1370,1038,'back',{hideArm:1})
+ let m=sm(.24,.62),X=306-25*cos(u*12*PI)-278*m,Y=461+360*m
  at(X,Y,1.09,()=>{
  grip(0,0,1,false,1,0)
  p('M-341 67L-123 -45L-90 36L-255 153Z',g(-175,-19,-113,108,'#344b5e','#162639'),ink,3)
@@ -232,4 +232,3 @@ else if(shot==='find')find()
 else documents()
 c.restore()
 }
-

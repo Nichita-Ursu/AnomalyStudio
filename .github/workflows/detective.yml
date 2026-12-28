@@ -21,7 +21,7 @@ jobs:
       - name: Preview
         run: |
           for f in studio/*.js cases/photographer/*.js render.mjs; do node --check "$f"; done
-          times="1.38 4.63 6.38 9.1 11.38 13.88 16.7 19.5 21.38 23.88 26.38 28.88 31.38 33.88 36.38 38.88 41.38 43.88 46.38 48.88 51.38 53.88 56.38 58.88 61.38 63.88 66.38 68.88 71.75 73.88 76.38 78.88 81.38 83.88 86.75 88.88 91.38 94.6 95.55 98.88 15.22 3 32.25 47.02 70.35 93.8 87.6 98.22"
+          times="1.08 5.54 9.07 13.68 17.55 20.61 22.62 25.7 27.7 30.29 33.04 36.03 39.29 42.83 46.21 49.33 51.98 54.25 56.31 59.48 62.94 66.33 69.11 71.71 75.4 78.32 80.59 82.72 86.18 87.94 89.67 91.99 94.71 97 99.49 101.38 103.44 108.82 110.09 113.12 21.52 2.81 40.47 56.8 84.05 107.12 100.31 112.39"
           node render.mjs check $times
           python3 -m pip install --quiet pillow
           python3 - $times <<'PY'
@@ -40,4 +40,21 @@ jobs:
             renders/episode.jpg
             renders/frames
           retention-days: 14
+      - name: Encode 1080x1920
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          node render.mjs movie
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 renders/test.mp4)" = 3432
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames,duration renders/test.mp4
+          ffmpeg -loglevel error -i renders/test.mp4 -vf 'fps=1/4,scale=216:384,tile=5x6' -frames:v 1 -q:v 2 renders/movie.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep2-film
+          path: |
+            renders/test.mp4
+            renders/movie.jpg
+          retention-days: 14
+
+
 

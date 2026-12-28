@@ -238,7 +238,7 @@ window.room20=function(c,shot,u,t){
   glow(233,364,165,'#749bd224');end()
  }
  at();c.lineCap=c.lineJoin='round'
- if(shot==='guards'||shot==='watch')patrol(shot==='watch')
+ if(shot==='empty')hall();else if(shot==='guards'||shot==='watch')patrol(shot==='watch')
  else if(shot==='ask')ask()
  else if(shot==='door')chairMove(0,sm(.12,.95),false)
  else chairMove(sm(.035,.95),1,true)
