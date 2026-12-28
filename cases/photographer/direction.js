@@ -9,7 +9,7 @@ window.direct=function(c,time){
   at(270,y,k,()=>{caseLetter(c,0,0,386);thumb(-165,20,.97);thumb(168,9,.9,-1)},rot)
  }
  function viewPrint(x,y,w,room=false,a=0){
-  at(x,y,w/400,()=>{photo(c,0,0,400,room);thumb(-175,145,1.02);thumb(172,104,.9,-1)},a)
+  at(x,y,w/400,()=>{photo(c,0,0,400,room);thumb(-175,room?46:145,1.02);thumb(172,104,.9,-1)},a)
  }
  function nightPose(){
   study();suit(c,278,458,1.59);head(c,286,173,298,'three',mk({gazeY:.82-.72*s,stress:.33+s*.58}));officeSet(c,true)
@@ -32,8 +32,8 @@ window.direct=function(c,time){
  else lens(351+72*s,323+127*s,1.49+1.05*s,()=>intro20(c,'faces',q,t))
  break}
  case 'hall':{
- bg();let X=-82+373*u;walk20(c,X,848,618,6.283185*(X+82)/396.15)
- at(0,605-87*s,1,()=>{caseLetter(c,-35+159*s,0,181,.13);thumb(-105+159*s,9,.62,1,.45)})
+ bg();let X=-85+452*u;walk20(c,X,848,618,6.283185*(X+82)/396.15)
+ at(0,583-96*s,1,()=>{caseLetter(c,-35+159*s,0,181,.13);thumb(-96+159*s,9,.83,1,.94)})
  break}
  case 'mail':mailbox(c,s*2.34);break
  case 'seal':bg();letter(545-130*s,1+.24*s,-.25+.3*s);break
@@ -63,7 +63,7 @@ window.direct=function(c,time){
  if(u>.52){let z=S(u,.52,.94);at(0,-22*z,1,()=>{
   rect(0,0,540,1030,g(0,0,510,940,'#222f41','#566470','#172431'))
   at(258+42*z,487-33*z,.8,()=>{photo(c,0,0,351);thumb(-150-188*z,80+223*z,1.4,1,.2)},-.08+.17*z)
-  at(400+43*z,436-20*z,1.55,()=>{grip(-52,0,1,true,-1);p('M68 -43L256 -81V97L73 51Z',g(82,-57,90,55,'#18282b','#556462','#18242d'),'#11141a',3)},.15)
+  at(395+43*z,436-20*z,1.55,()=>{grip(-52,0,1,true,-1);p('M68 -43L256 -81V97L73 51Z',g(82,-57,90,55,'#18282b','#556462','#18242d'),'#11141a',3)},.15)
  })}
  break}
  case 'grip':{
@@ -76,7 +76,7 @@ window.direct=function(c,time){
    p('M-139 -42L-122 44M-111 -45L-94 40',null,'#86491c',3)
   },-.15)
  });break}
- case 'fear':bg();drawCast(c,'lida',256,2735,2515,t+.25,'fear');vet(657,2490,2513,'back');break
+ case 'fear':bg();drawCast(c,'lida',256,2735,2515,t+.25,'fear');vet(779,2490,2513,'back');break
  case 'chief':{
  study();drawCast(c,'chief',322,1973,1720,t);vet(-121,2437,2206,'back')
  at(380-237*s,800-295*s,1,()=>{rect(-78,-47,156,94,'#fff0cf');rect(-78,-47,156,17,'#213453');word('НАЧАЛЬНИК',0,-1,14,'#282837');word('ОТДЕЛА',0,17,14,'#282837');thumb(59,6,.67,-1)},-.3+.4*s);break}
@@ -114,5 +114,5 @@ window.direct=function(c,time){
  break}
  default:throw Error(name)
  }
- if(time<3.8){c.globalAlpha=1-S(time,3.1,3.8);word('ХУДОЖЕСТВЕННАЯ ИСТОРИЯ',270,107,15,'#f8eddd')}
+ if(name==='yard'){c.save();c.globalAlpha=S(u,0,.14)*(1-S(u,.77,.96));c.shadowColor='#080e1a';c.shadowBlur=8;word('ФОТОГРАФ',270,130,47,'#fff2d6','serif');word('СЕРИЯ 1   /   ДЕВЯТАЯ',270,164,17,'#fbd6a5');c.restore()} if(time<3.8){c.globalAlpha=1-S(time,3.1,3.8);word('ХУДОЖЕСТВЕННАЯ ИСТОРИЯ',270,107,15,'#f8eddd')}
 }

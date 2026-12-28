@@ -43,7 +43,7 @@ function grip(x,y,k=1,scar=false,dir=1,a=0){
  const len=[61,69,62,46][i]
  p('M-21 -8Q-4 -13 12 -11L'+len+' -9Q'+(len+15)+' 2 '+len+' 9L10 11L-21 9',g(0,-11,0,12,'#fbd6aa','#eaac81','#b1654a'),line,2)
  p('M10 -8L12 1M15 -8L17 -2M33 -5L35 3',null,'#97503e',1.2)
- if(!i&&scar)p('M23 -6Q36 0 22 7Q28 1 23 -6','#fff4dd','#bb7860',1)
+ if(!i&&scar)p('M17 -8Q36 0 17 9Q27 0 17 -8','#fffce7','#a35647',.85)
  },-.06+.044*i)
  },a,k)
 }

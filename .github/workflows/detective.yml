@@ -40,3 +40,18 @@ jobs:
             renders/episode.jpg
             renders/frames
           retention-days: 14
+      - name: Encode 1080x1920
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          node render.mjs movie
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 renders/test.mp4)" = 3008
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames,duration renders/test.mp4
+          ffmpeg -loglevel error -i renders/test.mp4 -vf 'fps=1/4,scale=216:384,tile=5x5' -frames:v 1 -q:v 2 renders/movie.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photo-film
+          path: |
+            renders/test.mp4
+            renders/movie.jpg
+          retention-days: 14

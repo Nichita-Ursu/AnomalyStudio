@@ -65,7 +65,7 @@ window.room20=function(c,shot,u,t){
   end();end()
  }
  function guard(x,y,h,second,phone){
-  at(x,y,h/710);o(0,706,130,15,'#0e0c1c79')
+  at(x,y-h,h/710);o(0,706,130,15,'#0e0c1c79')
   let b=S(t*2.68+(second?0:3)),z=phone?sm(.09,.58):0
   const cloth=g(-90,115,77,362,'#405573','#27374f','#162335','#203045')
   for(let k of [-1,1]){
@@ -147,7 +147,7 @@ window.room20=function(c,shot,u,t){
   end();end()
  }
  function patrol(watch){
-  if(watch)cam(285+105*sm(0,.64),409-73*sm(.12,.8),1.2+.57*sm(.06,.8))
+  if(watch)cam(285+119*sm(0,.64),409-73*sm(.12,.8),1.2+.66*sm(.06,.8))
   else cam(150+220*u,473,1.05)
   hall()
   guard(97,776,545,false,false)
