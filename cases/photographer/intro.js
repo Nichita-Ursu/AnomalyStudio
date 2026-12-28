@@ -195,7 +195,7 @@ window.intro20=function(c,shot,u,t){
   end()
  }
  at();c.lineCap=c.lineJoin='round'
- if(shot==='lab')lab()
+ if(shot==='portrait')portrait(u);else if(shot==='lab')lab()
  else if(shot==='yard')yard()
  else if(shot==='faces')board()
  else if(shot==='press')press()
