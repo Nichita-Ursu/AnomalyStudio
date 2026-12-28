@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><style>*{margin:0}canvas{display:block}</style><body><div data-composition-id="folio" data-start="0" data-duration="96" data-width="1080" data-height="1920"><canvas width="1080" height="1920" id="art" ></canvas><audio id="soundtrack" data-start="0" data-track-index="1" data-duration="96" src="mix.wav"></audio></div><script src="gsap.min.js"></script><script src="hero.js"></script><script src="fea.js"></script><script src="sam.js"></script><script src="action.js"></script><script src="cosmos.js"></script><script src="sets.js"></script><script src="wheel.js"></script><script src="stage.js"></script><script>
+const lines=[[0.1, "Красная рулетка выбирает твой кошмар!", 2.99], [3.0, "Фезарин Августус Аврора!", 5.295], [5.5, "Она решает, как ты умрёшь.", 7.58], [8.0, "А защищать тебя будет…", 9.585], [10.0, "SCP-3812. Голос позади меня!", 14.39], [14.4, "Беги! Крыша исчезает!", 16.36], [16.4, "За спиной кто-то зачёркивает город!", 18.74], [19.0, "Прыгай на соседний дом!", 20.25], [21.0, "Ух, долетел!", 22.46], [22.5, "Фезарин стирает слово «долетел».", 24.945], [25.1, "И ты снова в воздухе!", 26.815], [27.0, "Хватайся за трос!", 28.19], [28.8, "Нет! Она его обрезала!", 30.735], [31.0, "И вдруг за спиной голос.", 32.88], [33.0, "Я держу.", 33.835], [34.4, "Сэм ловит тебя у самой земли!", 36.66], [36.7, "И выворачивает город наизнанку!", 39.1], [39.4, "Вы в библиотеке Фезарин.", 41.69], [41.7, "Здесь каждая книга — целая вселенная.", 44.49], [44.5, "И она швыряет в вас весь стеллаж!", 46.885], [47.0, "Сэм разрывает первую вселенную!", 49.39], [49.4, "Вторая взрывается у тебя под ногами!", 51.715], [52.0, "Третья затягивает тебя в чёрную дыру!", 54.69], [54.7, "Сэм пробивает ей выход насквозь!", 56.985], [57.3, "Но Фезарин уже написала финал.", 59.315], [59.9, "«Сэм исчез».", 61.49], [61.5, "И он пропадает!", 62.765], [63.3, "А следующая строчка — про тебя.", 65.5], [65.7, "Ты вырываешь страницу!", 67.215], [67.6, "И видишь за ней… ещё одну.", 69.93], [70.0, "Там нарисована сама Фезарин!", 72.09], [72.6, "А кто держит эту книгу?", 74.26], [74.7, "Сэм!", 75.5], [75.7, "Он вышел за пределы её истории!", 78.15], [78.2, "Она бьёт пером прямо в тебя!", 80.2], [80.4, "Пригнись!", 81.145], [81.4, "Сэм ломает перо!", 83.05], [83.2, "И захлопывает книгу вместе с Фезарин!", 85.77], [86.2, "Город вернулся. Ты жив!", 88.39], [88.4, "SCP-3812 победил!", 91.94], [92, "А что он дописал на последней странице?", 94.09], [94.4, "«Лифт работает».", 95.61]],c=art.getContext('2d',{alpha:false}),D='#0c0b21',W='#fbfcff',G='#ffcf73',B='#70faff',R='#ff5149',pi=Math.PI,{sin,cos,abs,floor,min,max}=Math
+let t,seed=7,rand=()=> (seed=seed*16807%2147483647)/2147483647,cl=x=>min(1,max(x,0)),ease=(a,d)=>gsap.parseEase('power2.inOut')(cl((t-a)/d)),hit=(a,d=.35)=>t<a?0:max(0,1-(t-a)/d)
+function at(x,y,s=1,r=0,h=s){c.save();c.translate(x,y);c.rotate(r);c.scale(s,h)}
+function end(){c.restore()}
+function fill(f,l,w){if(f){c.fillStyle=f;c.fill()}if(l&&w){c.strokeStyle=l;c.lineWidth=w;c.stroke()}}
+function p(a,f,l=D,w=2){c.beginPath();for(let i=0;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);if(f)c.closePath();fill(f,l,w)}
+function line(a,l,w=1){p(a,null,l,w)}
+function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function oval(x,y,a,b,f,l,w=1){c.beginPath();c.ellipse(x,y,a,b,0,0,pi*2);fill(f,l,w)}
+function grad(y,z,...a){let g=c.createLinearGradient(0,y,0,z);a.forEach((v,i)=>g.addColorStop(i/(a.length-1),v));return g}
+function glow(x,y,r,f){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,f);g.addColorStop(1,f.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g)}
+function txt(a,x,y,z,f=W,w=440,k=3){c.font=z+'px Impact';c.textAlign='center';c.lineWidth=k;c.strokeStyle=D;c.strokeText(a,x,y,w);c.fillStyle=f;c.fillText(a,x,y,w)}
+function mirror(fn){for(let i of [-1,1]){at(0,0,i,0,1);fn(i);end()}}
+function draw(time){
+ t=time;seed=7
+ c.setTransform(2,0,0,2,0,0);c.lineJoin='round';c.lineCap='round'
+ if(t<14.4)wheel(t>=8);else stage()
+ let chances=[[0,50],[3,1],[10,84],[14.4,17],[19,6],[21,78],[23.6,4],[27.54,28],[29.33,0],[33.5,94],[39.4,66],[45.32,20],[48,78],[50.6,11],[52.9,2],[55.9,87],[61.5,0],[66.5,9],[70.6,48],[74.76,95],[79,7],[81.68,99],[85.4,100]],idx=chances.findLastIndex(([s])=>s<=t),[st,val]=chances[idx],pr=chances[max(0,idx-1)][1],n=Math.round(pr+(val-pr)*ease(st,.65)),co=n<30?R:n<65?G:'#6cfcc7'
+p([82,79,458,79,476,112,458,146,82,146,64,112],'#090d21f0','#b59869',2);for(let i of [79,461])oval(i,112,3,3,co);txt('ШАНС ВЫЖИТЬ',228,115,30);txt(n+'%',395,115,30,co)
+for(let j=0;j<10;j++){rect(96+j*35,124,32,9,'#34314d');rect(96+j*35,124,32*cl(n/10-j),9,co)}
+let idxLine=lines.findLastIndex(z=>z[0]<=t+.025)
+let [start,str,until]=lines[max(0,idxLine)],words=str.toUpperCase().split(' '),split=words.length===1?0:1
+c.font='37px Impact'
+const width=s=>c.measureText(s).width
+for(let j=1;j<words.length;j++){
+ const balance=n=>max(width(words.slice(0,n).join(' ')),width(words.slice(n).join(' ')))
+ if(balance(j)<balance(split))split=j
+}
+let last=words.pop(),rest=words.slice(split).join(' '),w=width(rest?rest+' ':''),l=width(last)
+c.save();c.globalAlpha=cl((t-start+.03)/.065)*cl((until-t)/.055)
+at(254,734+6*(1-ease(start,.14)),.96+.04*ease(start,.13))
+if(split)txt(words.slice(0,split).join(' '),0,-11,37,W,422,7)
+at(0,split?31:10,min(1,422/(w+l)),0,1)
+txt(rest,-l/2-3,0,37,W,1600,7);txt(last,w/2,0,37,t>81&&t<96?G:t>8&&t<14.4||t>31&&t<39||t>54&&t<57||t>70&&t<78?B:'#ff6855',1600,7);end();end()
+c.restore()
+if(t>95.84)rect(0,0,540,960,'rgba(3,3,14,'+cl((t-95.84)*6.25)+')')}
+function burst(x,y,d){if(d<0)return;seed=15;for(let j=0;j<65;j++){let X=x+(rand()-.5)*620*d,Y=y-rand()*451*d+331*d*d;oval(X,Y,rand()*10,rand()*8,'#ddfaffcc')}}
+let clock={get time(){return 0},set time(v){draw(v)}}
+window.__timelines={folio:gsap.timeline({paused:true}).to(clock,{time:96,duration:96,ease:'none'})};draw(0)
+</script>
