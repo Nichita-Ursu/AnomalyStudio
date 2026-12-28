@@ -104,7 +104,7 @@ function scene(c,shot,u,t){
    })
   }
   kid(-201,-47,.85,'#4a5054','#855635',false);kid(193,-45,.91,'#604236','#332820',true)
-  kid(9,-85,1.1,'#52564f','#191921',false,true)
+  kid(9,-85,1.1,'#52564f','#191921',false,shot!=='whole3')
   kid(105,-10,.79,'#916244','#815135',true)
   p('M-37 -49Q-129 -58 -151 -17L-145 13L-121 9L-112 -18L-41 -20Z','#53564f','#302b25');kid(-84,-36,.94,'#a47532','#552f22',true)
 
@@ -139,7 +139,7 @@ function scene(c,shot,u,t){
   },-.46+.29*z)
  }
  c.save();c.lineCap=c.lineJoin='round'
- if(shot==='drive')drive()
+ if(shot==='whole3'||shot==='cut3')portrait();else if(shot==='drive')drive()
  else if(shot==='gate')gate()
  else if(shot==='hall')hall()
  else if(shot==='canteen')canteen()

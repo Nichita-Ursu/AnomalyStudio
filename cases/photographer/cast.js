@@ -163,7 +163,8 @@ hand(A&&k===-1);end()
  p('M-13 290H17V311H-13Z',null,3,B||L?gold:'#818789')
  for(let k of [-1,1]){save(0,0,k);p('M37 326L72 316L74 335L39 345Z',wool(36,75),1.7);l('M39 328L70 320',shine,1.2);end()}
  end()
- if(A)camera()
+ if(A&&pose!=='custody')camera()
  arm(-1);arm(1);face()
  end();end()
 }
+
