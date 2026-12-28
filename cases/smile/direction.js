@@ -32,24 +32,26 @@ function lawn(){r(0,0,540,960,g(0,0,0,900,'#20334b','#7798a6','#223046'));for(le
 if(['chair','cup','rise','stare','slit','adjust','smile','recall'].includes(n)){
 mask21(c,n==='recall'?'cup':n,n==='recall'?.55:u,T)
 if(n!=='smile'){for(let j=0;j<960;j+=4)r(0,j,540,1,'#05072221');dot(65,116,6,'#ff4939');w('REC',99,122,18,'#fff');w('02/03   20:17:'+String(14+Math.floor(n==='recall'?3:T)).padStart(2,'0'),389,122,16,'#fff','monospace')}
-if(n==='chair')w('ХУДОЖЕСТВЕННАЯ ИСТОРИЯ',266,175,15,'#f4ead9')
+if(n==='chair')w('ХУДОЖЕСТВЕННАЯ ИСТОРИЯ',266,76,15,'#f4ead9')
 }else if(['approach','drive','kick','run','catch','shock'].includes(n))raid21(c,n,u,T)
+else if(n==='grin'&&t>2.05&&t<2.86){table21(c,'clean',.28+(t-2.05)*.35,T);r(0,0,540,960,'#87d5ff30');r(0,0,540,960,'rgba(255,245,222,'+.58*(1-S(t,2.05,2.19))+')')}
 else if(['seven','pair','outage','clean','mirror','grin'].includes(n))table21(c,n,u,T)
 else switch(n){
 case 'gaze':case 'puzzle':case 'recognition':{
 if(n==='recognition'){lawn();face(245,103,3060,'three',.9);snow();r(0,0,540,960,'#438cca25')}
-else{officeSet(c);face(227,n==='gaze'?174:157,n==='gaze'?2540:2110);lamp();at(329+13*s,629-28*s,1,()=>{r(-91,-130,182,290,'#111728');r(-84,-124,168,275,'#253951');dot(-56,-97,15,k);dot(-56,-97,8,'#486079');grip(136,67,.9,false,1,.05);thumb(-78,52,.84)},.08)}break}
+else{officeSet(c);face(227,n==='gaze'?174:157,n==='gaze'?2540:2110);lamp();at(329+13*s,629-28*s,1,()=>{r(-91,-130,182,290,'#111728');r(-84,-124,168,275,'#253951');dot(-56,-97,15,k);dot(-56,-97,8,'#486079');thumb(86,57,.86,-1,-.05);thumb(-78,52,.84)},.08)}break}
 case 'rewind':case 'trash':case 'pause':phone(n);break
 case 'stretcher':{
 station(c);face(357,226,1180,'three',-.88)
-at(-400+u*950,620,1,()=>{drawCast(c,'chief',382,263,620,t,'idle');r(-400,31,812,31,'#9ca7af');for(let x of [-252,242]){p('M'+x+' 60l120 270M'+(x+120)+' 60l-120 270',null,'#818b92',13);dot(x,302,31,k)}
+at(-420+u*1200,620,1,()=>{drawCast(c,'chief',323,258,628,t,'idle');grip(312,0,.57,false,-1,-.26);r(-400,31,812,31,'#9ca7af');for(let x of [-252,242]){p('M'+x+' 60l120 270M'+(x+120)+' 60l-120 270',null,'#818b92',13);dot(x,302,31,k)}
 p('M-366 26Q-371 -61 -319 -63Q-241 -153 -146 -91Q-70 -106 66 -53L315 -21L367 31L321 96L244 72L137 83L-99 54L-311 98Z',g(0,-111,0,84,'#fcf3d9','#b7c3c7','#54697e'),k,3)
 for(let x=-310;x<248;x+=77)at(x,0,1,()=>p('M-33 61Q-9 -5 13 -36L-4 29L7 59','#3b52663d'))});break}
 case 'press':{
+if(u<.35){officeSet(c);face(261,171,1974,'three',-.77);at(239,875-278*S(u,0,.35),1,()=>{card(-248,0,485,360);w('ВЕЧЕРНИЙ ВЕСТНИК',0,65,31,k,'serif');thumb(-215,88,1);thumb(203,88,1,-1)},.07);break}
 table();at(270,394,1.02+.11*s,()=>{card(-216,-295,432,606);w('ВЕЧЕРНИЙ ВЕСТНИК',0,-231,31,k,'serif');r(-194,-214,388,4,k);w('УЛЫБАЮЩИЙСЯ',0,-159,38,red,'serif');w('Шестая жертва за два месяца',0,-121,21,k);r(-186,-95,372,235,'#202532');porcelain21(c,0,16,.69);for(let j=0;j<12;j++)for(let l of [-1,1])r(l*93-80,157+j*9,153+j%3*6,3,'#3e3940a8');thumb(-187,128,.82)},-.12+.065*s);break}
 case 'school':case 'garage':{
 let a=n==='school';lawn();at(-30*s,0,1,()=>{r(-30,221,640,467,a?'#775e50':'#354952');for(let j=0;j<70;j++)r(0,244+j*6,632,1,'#141b2447');r(0,209,620,15,'#b9d1de');r(0,278,590,79,'#172f46');w(a?'ШКОЛА  № 17':'АВТОСЕРВИС',296,333,38,gold);for(let j=0;j<5;j++){let x=j*128-23;r(x,403,114,272,k);r(x+7,414,100,253,a?'#d49251':'#667581');for(let l=0;l<11;l++)r(x+7,414+l*23,100,a?2:5,'#28334291');if(a)r(x+53,410,10,257,k)}
-if(!a){p('M-43 695L6 585L163 563L296 618L441 640L456 721H-51Z','#672933',k,4);p('M49 587L154 577L252 615H35Z','#111d2e');for(let x of [39,338]){dot(x,707,54,k);dot(x,707,34,'#586170')}}});face(a?138:401,395,711,'back');snow();glow(40,663,303,'#62adff76');break}
+if(!a){p('M-43 695L6 585L163 563L296 618L441 640L456 721H-51Z','#672933',k,4);p('M49 587L154 577L252 615H35Z','#111d2e');for(let x of [39,338]){dot(x,707,54,k);dot(x,707,34,'#586170')}}});face(a?138:401,351,554,'back');snow();glow(40,663,303,'#62adff76');break}
 case 'anna':case 'first':table();at(265,n==='anna'?428:490,n==='anna'?1+.1*s:1.68,()=>{file();thumb(-195,94,.92)},n==='anna'?-.08:.05);break
 case 'grill':funeral();guest21(c,1,345,434,1.91,T);face(14,223,1788,'back');break
 case 'floor':{
@@ -57,14 +59,14 @@ table();at(255,426,1,()=>{r(-95,-570,194,1130,'#141723');for(let j=-2;j<=2;j++)r
 case 'lily':funeral();face(264,355,1600,'three');break
 case 'desk':officeSet(c);face(273,233,1621);officeSet(c,true);at(272,608,1,()=>{r(-142,-68,298,183,k);r(-138,-63,289,176,'#3b4958');dot(4,16,16,'#bbc4c6');glow(4,-79,186,'#88ceff42')});break
 case 'partners':lawn();guest21(c,0,380,368,1.9,T);face(137,219,1808,'three',1);snow();r(0,0,540,960,'#ffbe6d30');glow(89,455,227,'#268aff65');break
-case 'badge':case 'seventh':{table();at(270,411,1.5+.17*s,()=>{portrait(0,0,-26,234);w(n==='badge'?'ЧАСТНЫЙ СЫЩИК':'07    С. ГРОМОВ',0,107,16,red,'serif');thumb(-103,64,.72)},.074-.19*s);break}
-case 'call':officeSet(c);face(254,150,2110);at(426-50*s,508-106*s,.88,()=>{r(-67,-126,110,227,k);r(-60,-120,98,210,'#2d3341');grip(-37,26,.93,false,-1,.02);thumb(26,61,.83,-1)},.13);break
+case 'badge':case 'seventh':{table();at(270,411,1.5+.17*s,()=>{portrait(0,0,-26,234);r(-115,84,230,31,light);w(n==='badge'?'ЧАСТНЫЙ СЫЩИК':'07    С. ГРОМОВ',0,107,16,red,'serif');thumb(-103,64,.72)},.074-.19*s);break}
+case 'call':officeSet(c);face(254,150,2110);at(426-50*s,508-106*s,.88,()=>{r(-67,-126,110,227,k);r(-60,-120,98,210,'#2d3341');thumb(27,51,1.04,-1,-.09)},.13);break
 case 'mail':case 'photos':case 'note':case 'warning':{
 let mail=n==='mail',note=n==='note'||n==='warning';table()
 at(270,418,mail?1.09:1,()=>{if(mail){card(-209,-218,418,447);r(-209,-218,418,78,'#23465b');w('ВХОДЯЩИЕ     •     23:00',0,-170,21,light);portrait(0,-117,-28,106);w('Сергей Громов',58,-53,23,k);w('7 вложений',51,-14,19,red);r(-179,60,358,2,k);w('Посёлок Берёзки, дом 9',0,121,23,k);thumb(-183,109,.9);return}
-for(let j=0;j<7;j++){let a=S(u,j*.075,.46+j*.075);at(j<4?-180+j*119:-122+(j-4)*124,(j<4?-161:5)+(n==='photos'?115*(1-a):0),1,()=>portrait((j+1)%7,0,0,113),.079*sin(j*17))}
-at(0,note?28:195,n==='warning'?1.13:1,()=>{card(-202,-106,404,220);for(let j=0;j<7;j++)r(-200,-74+j*27,400,1,'#6283aa55')
-w('Берёзки, дом 9',0,-52,24,k,'serif');if(note){c.transform(1,0,-.13,1,0,0);w('Среди этих семерых',0,1,29,k,'serif');w('есть Улыбающийся.',0,47,30,red,'serif');if(n==='warning')r(-103,61,269*s,3,red);thumb(-186,77,.9)}},-.04)},-.03+s*.04);break}
+for(let j=0;j<7;j++){let a=S(u,j*.075,.46+j*.075);at(j<4?-180+j*119:-122+(j-4)*124,(j<4?-161:5)+(n==='photos'?50*(1-a):0),1,()=>portrait((j+1)%7,0,0,113),.079*sin(j*17))}
+at(0,note?28:238,n==='warning'?1.13:1,()=>{card(-202,-106,404,220);for(let j=0;j<7;j++)r(-200,-74+j*27,400,1,'#6283aa55')
+w('Берёзки, дом 9',0,-52,24,k,'serif');if(!note){w('02 марта    •    23:40',0,-11,20,red)}if(note){c.transform(1,0,-.13,1,0,0);w('Среди этих семерых',0,1,29,k,'serif');w('есть Улыбающийся.',0,47,30,red,'serif');if(n==='warning')r(-103,61,269*s,3,red);thumb(-186,77,.9)}},-.04)},-.03+s*.04);break}
 default:throw Error(n)
 }
 }

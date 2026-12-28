@@ -141,8 +141,8 @@ if(shot==='drive'){
  }
  function arm(j){
  let a=phase+j*PI
- let ex=vet?-78+26*strike:-87+118*cos(a),ey=vet?-103:-141+47*cos(a)
- let wx=vet?29+27*strike:ex+113-41*cos(a),wy=vet?-146-50*strike:ey-58-62*cos(a)
+ let ex=vet?-78+26*strike:-60+73*cos(a),ey=vet?-103:-111+29*cos(a)
+ let wx=vet?29+27*strike:ex+93-31*cos(a),wy=vet?-146-50*strike:ey-61-38*cos(a)
  let clr=vet?blue:leather
  limb(2,-209,ex,ey,38,...clr);limb(ex,ey,wx,wy,31,...clr)
  fist(wx+13,wy-9,-.5)
@@ -181,7 +181,7 @@ if(shot==='drive'){
  let x=28+i*161,y=31+j*370;r(x,y,144,334,'#231e21');r(x+10,y+12,123,321,'#6a422f');r(x+18,y+17,109,306,'#49302a');r(x+6,y+4,121,5,'#b08155')
  }
  r(31,348,27,73,'#271b1b');e(47,369,16,16,'#9a7953');p('M45 369H108',null,'#d3ae6a',11);end()
- figure(78,535+26*S(0,.26)-35*S(.27,.48)+17*S(.52,.7)-7*S(.7,1),.92,true)
+ figure(108,535+26*S(0,.26)-35*S(.27,.48)+17*S(.52,.7)-7*S(.7,1),.92,true)
  if(h>0)for(let i=0;i<14;i++){let d=(u-.416)*1.85;at(311+(i*67%190-75)*d,507+395*d*d-(i*33%383)*d,1,d*(i+3));p('M0 0L6 6L-12 3Z','#c39664',null);end()}
  halo(470,473,243,530,'#80b4d034');end()
  }else if(shot==='run'){
@@ -224,3 +224,4 @@ if(shot==='drive'){
 }
 c.restore()
 }
+
