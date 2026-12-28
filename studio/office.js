@@ -29,7 +29,7 @@ function room(){
  at(245,191,1,()=>{
  oval(3,6,53,53,"#080b1655");oval(0,0,52,52,"#28262a",ink,2);oval(0,0,46,46,"#d4bf95","#937352",3);
  for(let i=0;i<60;i++)at(0,0,1,()=>rect(-.7,-43,1.4,i%5?3:7,ink),i*pi/30);
- for(let [a,h] of [[11.8*pi/6,27],[48*pi/30,37]])at(0,0,1,()=>rect(-1.6,-h,3.2,h+6,ink),a);
+ for(let [a,h] of [[11.5*pi/6,27],[30*pi/30,37]])at(0,0,1,()=>rect(-1.6,-h,3.2,h+6,ink),a);
  oval(0,0,3,3,"#ad3928")
  });
  rect(325,78,215,451,"#201e21");rect(334,86,206,428,"#84634b");rect(344,98,196,402,ramp(0,100,0,500,"#101d34","#5386a1","#a6b9ae"));
@@ -186,5 +186,4 @@ window.reaction=(ctx,t)=>{
  })
  },.21-.18*lower);
 }
-window.suit=(ctx,x,y,s)=>{c=ctx;at(x,y,s,jacket)};})();
-
+window.officeSet=(ctx,front=false)=>{c=ctx;if(front){seed=392;desk();lamp()}else cached("office",room)};window.suit=(ctx,x,y,s)=>{c=ctx;at(x,y,s,jacket)};})();

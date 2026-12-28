@@ -20,7 +20,7 @@ async function send(method,params={}){
  while(true){let obj=JSON.parse((await once(socket,'message'))[0].data);if(obj.id===id){if(obj.error)throw Error(obj.error.message);return obj.result}}
 }
 async function evaluate(expression){let r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value}
-await send('Page.navigate',{url:pathToFileURL(resolve(process.env.DS_CASE==='photo-preview'?'cases/photographer/preview.html':process.env.DS_CASE==='blind'?'cases/blind/index.html':process.env.DS_CASE==='museum'?'cases/museum/index.html':'index.html')).href+'?render'+((mode==='hd'||mode==='movie')?'':'half')});
+await send('Page.navigate',{url:pathToFileURL(resolve(process.env.DS_CASE==='photographer'?'cases/photographer/index.html':process.env.DS_CASE==='photo-preview'?'cases/photographer/preview.html':process.env.DS_CASE==='blind'?'cases/blind/index.html':process.env.DS_CASE==='museum'?'cases/museum/index.html':'index.html')).href+'?render'+((mode==='hd'||mode==='movie')?'':'half')});
 for(let i=0;i<80;i++){if(await evaluate('!!window.__timelines'))break;await new Promise(ok=>setTimeout(ok,75))}
 console.log(await evaluate('[gsap.version,tl.duration(),canvas.width]'));
 if(mode==='movie'){

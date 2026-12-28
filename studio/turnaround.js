@@ -1,5 +1,5 @@
 // Standing model sheet. Same coat, belt and proportions as the moving side rig.
-window.turnaround=function(c,view='front'){
+window.turnaround=function(c,view='front',opts={}){
   const b=view==='back', q=view==='three', ink='#0c1420',hi='#7392a5',blue='#344f65'
   function at(x,y,k=1,v=1){c.save();c.translate(x,y);c.scale(k,v)}
   function end(){c.restore()}
@@ -22,7 +22,7 @@ window.turnaround=function(c,view='front'){
     p('M1 490L-4 536L7 549L-2 557L3 671M-27 695L12 701',null,1.4,'#657281')
     end()
   }
-  function arm(k){
+  function arm(k){if(opts.hideArm===k)return;
     at(k*(q?k===1?82:74:93),0,k*(q&&k===1?.84:1))
     at(22,380)
     p('M-13 0L11 0Q25 19 21 38L18 58L13 63L10 68L5 68Q0 76 -6 70L-12 56L-16 31Z',g(-14,23,'#8a493b','#de996e','#a5604a'),2.4,'#281e24')
@@ -81,6 +81,6 @@ window.turnaround=function(c,view='front'){
   for(let k of [-1,1])p(`M${k*43} 301h10v33h-10Z`,blue,2)
   end()
   if(q)arm(-1)
-  window.head(c,q?8:0,0,b?124:117,view)
+  window.head(c,q?8:0,0,b?124:117,view,opts)
   end()
 }

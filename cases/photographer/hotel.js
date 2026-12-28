@@ -49,15 +49,19 @@ function room(c,t,angle,moved,options){
    path('M56 -108Q56 -123 73 -126Q92 -128 95 -112',null,'#72928b',2);
    path('M59 -134Q65 -164 80 -156',null,'#aec3a44d',4);c.restore()}
   path('M-72 -207Q-72 -230 -50 -230Q0 -239 52 -228',null,'#a8c99f86',3)
+  // A crescent of exposed leather backing and three repair stitches.
+  path('M77 -124L82 -127L87 -124L91 -125L97 -118L92 -119L95 -113L90 -114L86 -110L87 -117L83 -117Z','#bc8652','#33262a',1)
+  path('M79 -123L83 -125L91 -122L86 -122L89 -118L85 -119Z','#f3d5a2',null)
+  path('M86 -114L94 -118M87 -110L95 -114M88 -106L94 -110',null,'#15151e',1.3)
  }
- if(angle==='edge'||angle==='chair'){if(angle==='edge')at(-232,1740,4.15,chair);else at(108+128*m,780-96*m,.97-.16*m,chair);c.restore();return}
- rect(0,0,540,960,grad(0,0,0,800,'#212b38','#695a54','#3c3132'));
- for(let i=0;i<540;i+=18){rect(i,0,4,680,'#ffddb211');rect(i+5,0,1,680,'#1a13251a')}
- rect(0,0,540,89,'#252932');wood(-6,87,558,10);
- rect(0,645,540,325,grad(0,645,0,960,'#332732','#684039','#312433'));
+ if(angle==='edge'||angle==='chair'){if(angle==='edge')at(-367,1420,4.7,chair);else at(108+128*m,780-96*m,.97-.16*m,chair);c.restore();return}
+ rect(-324,0,864,960,grad(0,0,0,800,'#212b38','#695a54','#3c3132'));
+ for(let i=-324;i<540;i+=18){rect(i,0,4,680,'#ffddb211');rect(i+5,0,1,680,'#1a13251a')}
+ rect(-324,0,864,89,'#252932');wood(-324,87,876,10);
+ rect(-324,645,864,325,grad(0,645,0,960,'#332732','#684039','#312433'));
  for(let x=-600;x<1200;x+=41)path('M'+x+' 960L'+(254+(x-254)*.29)+' 645',null,'#dea6801e',2);
- for(let i=0;i<25;i++)rect(0,645+i*i*.58,540,1,'#e7a47212');
- wood(-1,620,550,26);
+ for(let i=0;i<25;i++)rect(-324,645+i*i*.58,864,1,'#e7a47212');
+ wood(-324,620,873,26);
  if(!close){
   // Door and brass fittings
   wood(-90,161,211,494);wood(-72,175,179,474);wood(-61,185,159,458);
@@ -96,7 +100,7 @@ function room(c,t,angle,moved,options){
   path('M92 602Q205 590 298 609Q453 587 549 600V809Q311 830 78 805Z',grad(0,596,0,805,'#a0564d','#6b3940','#492537'));
   path('M95 613Q196 603 295 621Q454 599 542 612M94 620Q198 611 293 628Q463 606 544 619M90 667Q323 685 540 671',null,'#e4af7277',3);
   for(let i=0;i<8;i++)path('M'+(102+i*63)+' 681l17 93l-25 28Z','#210f231e',null);
-  if(options.foreground!==false)at(-232,1740,4.15,chair)
+  if(options.foreground!==false)at(-367,1420,4.7,chair)
  }
  c.restore()
 }
