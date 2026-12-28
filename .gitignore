@@ -34,3 +34,9 @@
 !/ep04/mix.wav
 !/ep04/CREDITS.md
 /ep04/gsap.min.js
+!/ep05/
+!/ep05/index.html
+!/ep05/*.js
+!/ep05/mix.wav
+!/ep05/CREDITS.md
+/ep05/gsap.min.js

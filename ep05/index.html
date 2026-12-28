@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><style>*{margin:0}canvas{display:block}</style><body><div data-composition-id="whistle" data-start="0" data-duration="96" data-width="1080" data-height="1920"><canvas width="1080" height="1920" id="art" ></canvas><audio id="soundtrack" data-start="0" data-track-index="1" data-duration="96" src="mix.wav"></audio></div><script src="gsap.min.js"></script><script src="hero.js"></script><script src="siren.js"></script><script src="silbon.js"></script><script src="sets.js"></script><script src="wheel.js"></script><script src="stage.js"></script><script>
+const lines=[[0.1, "Красная рулетка выбирает твой кошмар!", 2.99], [3.0, "Сиреноголовый!", 4.365], [4.8, "А беруши в комплекте идут?", 6.395], [7.0, "Твой защитник…", 8.225], [8.9, "Эль Сильбон!", 10.115], [10.6, "Отлично. Свист против сирены.", 13.07], [13.3, "Вечер. Ты идёшь домой через порт.", 15.59], [16.1, "Смотри, кран поднимает целую машину!", 18.815], [19.0, "Одним магнитом!", 20.315], [21.0, "Вдруг завыла тревога.", 22.615], [24.5, "Ты бежишь к укрытию.", 25.815], [26.29, "Погоди. А с каких пор…", 28.49], [28.5, "сирены ходят?!", 29.735], [31.3, "Он уже тянется к тебе!", 32.775], [33.4, "Слышишь свист?", 34.48], [36.2, "Громкий! Значит, Сильбон рядом!", 38.595], [38.8, "Наоборот. Он ещё на том берегу.", 40.955], [41.6, "А тебе бежать некуда!", 43.245], [43.6, "Свист еле слышно…", 45.335], [46.3, "А вот теперь он рядом!", 48.025], [48.4, "Он швыряет кость в пустой контейнер.", 50.67], [51.4, "Сиреноголовый бьёт по звуку!", 53.505], [54.0, "Ты лезешь в кабину крана.", 55.895], [56.4, "Сильбон показывает на магнит.", 58.32], [58.6, "И что я им поймаю?", 60.065], [60.4, "Стоп. А рупоры-то железные!", 62.915], [63.0, "Ты разворачиваешь стрелу.", 64.585], [65.0, "Нужно заманить его под магнит.", 66.865], [67.6, "Сильбон встаёт прямо под ним.", 69.76], [70.0, "Ты чего удумал?!", 71.15], [71.6, "Он свистит.", 72.785], [74.0, "Сиреноголовый наклоняется…", 76.03], [76.4, "Сильбон, пригнись!", 77.67], [78.0, "Включай!", 78.89], [79.5, "Есть! Оба рупора прилипли!", 81.84], [82.0, "А теперь — в пресс!", 83.415], [84.3, "Один хруст…", 85.945], [86.1, "И в порту наконец-то тихо.", 88.275], [88.5, "Сиреноголовый уничтожен. Ты спасён!", 91.47], [91.5, "На прощание ты даришь Сильбону…", 93.65], [94.0, "Беруши.", 94.99]],c=art.getContext('2d',{alpha:false}),D='#0c0b21',W='#fbfcff',G='#ffcf73',B='#70faff',R='#ff5149',pi=Math.PI,{sin,cos,abs,floor,min,max}=Math
+let t,seed=7,rand=()=> (seed=seed*16807%2147483647)/2147483647,cl=x=>min(1,max(x,0)),ease=(a,d)=>gsap.parseEase('power2.inOut')(cl((t-a)/d)),hit=(a,d=.35)=>t<a?0:max(0,1-(t-a)/d)
+function at(x,y,s=1,r=0,h=s){c.save();c.translate(x,y);c.rotate(r);c.scale(s,h)}
+function end(){c.restore()}
+function fill(f,l,w){if(f){c.fillStyle=f;c.fill()}if(l&&w){c.strokeStyle=l;c.lineWidth=w;c.stroke()}}
+function p(a,f,l=D,w=2){c.beginPath();for(let i=0;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);if(f)c.closePath();fill(f,l,w)}
+function line(a,l,w=1){p(a,null,l,w)}
+function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function oval(x,y,a,b,f,l,w=1){c.beginPath();c.ellipse(x,y,a,b,0,0,pi*2);fill(f,l,w)}
+function grad(y,z,...a){let g=c.createLinearGradient(0,y,0,z);a.forEach((v,i)=>g.addColorStop(i/(a.length-1),v));return g}
+function glow(x,y,r,f){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,f);g.addColorStop(1,f.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g)}
+function txt(a,x,y,z,f=W,w=440,k=3){c.font=z+'px Impact';c.textAlign='center';c.lineWidth=k;c.strokeStyle=D;c.strokeText(a,x,y,w);c.fillStyle=f;c.fillText(a,x,y,w)}
+function mirror(fn){for(let i of [-1,1]){at(0,0,i,0,1);fn(i);end()}}
+function draw(time){
+ t=time;seed=7
+ c.setTransform(2,0,0,2,0,0);c.lineJoin='round';c.lineCap='round'
+ if(t<13.3)wheel(t>=7);else stage()
+ let chances=[[0,50],[3,7],[8.9,69],[13,56],[21,39],[28.5,8],[31.5,2],[35,65],[39,3],[42,1],[46.3,61],[52,24],[56,43],[61,79],[68,42],[74,14],[76.4,2],[79.45,93],[84.6,100]],idx=chances.findLastIndex(([s])=>s<=t),[st,val]=chances[idx],pr=chances[max(0,idx-1)][1],n=Math.round(pr+(val-pr)*ease(st,.65)),co=n<30?R:n<65?G:'#6cfcc7'
+p([82,79,458,79,476,112,458,146,82,146,64,112],'#090d21f0','#b59869',2);for(let i of [79,461])oval(i,112,3,3,co);txt('ШАНС ВЫЖИТЬ',228,115,30);txt(n+'%',395,115,30,co)
+for(let j=0;j<10;j++){rect(96+j*35,124,32,9,'#34314d');rect(96+j*35,124,32*cl(n/10-j),9,co)}
+let idxLine=lines.findLastIndex(z=>z[0]<=t+.025)
+let [start,str,until]=lines[max(0,idxLine)],words=str.toUpperCase().split(' '),split=words.length===1?0:1
+c.font='37px Impact'
+const width=s=>c.measureText(s).width
+for(let j=1;j<words.length;j++){
+ const balance=n=>max(width(words.slice(0,n).join(' ')),width(words.slice(n).join(' ')))
+ if(balance(j)<balance(split))split=j
+}
+let last=words.pop(),rest=words.slice(split).join(' '),w=width(rest?rest+' ':''),l=width(last)
+c.save();c.globalAlpha=cl((t-start+.03)/.065)*cl((until-t)/.055)
+at(254,734+6*(1-ease(start,.14)),.96+.04*ease(start,.13))
+if(split)txt(words.slice(0,split).join(' '),0,-11,37,W,422,7)
+at(0,split?31:10,min(1,422/(w+l)),0,1)
+txt(rest,-l/2-3,0,37,W,1600,7);txt(last,w/2,0,37,t>78&&t<96?G:t>7&&t<13.3||t>33&&t<39||t>43&&t<51||t>65&&t<73?B:'#ff6855',1600,7);end();end()
+c.restore()
+if(t>95.84)rect(0,0,540,960,'rgba(3,3,14,'+cl((t-95.84)*6.25)+')')}
+function burst(x,y,d){if(d<0)return;seed=15;for(let j=0;j<65;j++){let X=x+(rand()-.5)*620*d,Y=y-rand()*451*d+331*d*d;oval(X,Y,rand()*10,rand()*8,'#ddfaffcc')}}
+let clock={get time(){return 0},set time(v){draw(v)}}
+window.__timelines={whistle:gsap.timeline({paused:true}).to(clock,{time:96,duration:96,ease:'none'})};draw(0)
+</script>
