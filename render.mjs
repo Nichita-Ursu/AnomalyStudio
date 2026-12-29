@@ -1,7 +1,7 @@
 import {spawn} from 'node:child_process';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {writeFileSync,mkdirSync} from 'node:fs';
+import {writeFileSync,mkdirSync,readFileSync} from 'node:fs';
 import {once} from 'node:events';
 const [mode,...frames]=process.argv.slice(2);
 mkdirSync('renders/frames',{recursive:true});
@@ -9,8 +9,10 @@ const browser=spawn(process.env.CHROME||'C:/Program Files/Google/Chrome/Applicat
 let socket,encoder;
 try{
 const port=await new Promise((ok,fail)=>{
- let timer=setTimeout(()=>fail(Error('Chrome timeout')),12000);
- browser.stderr.on('data',buf=>{let m=String(buf).match(/DevTools listening on ws:..127.0.0.1:([0-9]+)/);if(m){clearTimeout(timer);ok(m[1])}else if(mode==='probe')console.error(String(buf).slice(0,240))})
+ let timer=setTimeout(()=>fail(Error('Chrome timeout')),45000);
+ let watch=setInterval(()=>{try{const port=Number(readFileSync(resolve('local/render-profile/DevToolsActivePort'),'utf8').split('\n')[0]);if(port){clearTimeout(timer);clearInterval(watch);ok(port)}}catch{}},180);watch.unref();
+ browser.once('exit',code=>{clearInterval(watch);clearTimeout(timer);fail(Error('Browser exit '+code))});
+ browser.stderr.on('data',buf=>{let m=String(buf).match(/DevTools listening on ws:..127.0.0.1:([0-9]+)/);if(m){clearInterval(watch);clearTimeout(timer);ok(m[1])}else if(mode==='probe'||mode==='check')console.error(String(buf).slice(0,240))})
 });
 let tabs=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
 socket=new WebSocket(tabs.find(x=>x.type==='page').webSocketDebuggerUrl);
@@ -32,5 +34,6 @@ if(mode==='movie'){
  writeFileSync('renders/frames/'+mode+'-'+f+'.png',Buffer.from(data,'base64'))
 }
 }finally{if(socket?.readyState===1){socket.send(JSON.stringify({id:98765,method:'Browser.close'}));socket.close()}else browser.kill();if(encoder?.exitCode===null)encoder.kill()}
+
 
 
