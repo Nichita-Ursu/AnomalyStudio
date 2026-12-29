@@ -1,4 +1,4 @@
-name: DetectiveStudio • Улыбающийся 02
+name: DetectiveStudio • Улыбающийся 03
 on:
   push:
     branches: [detective-studio/demo]
@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      DS_CASE: smile2
+      DS_CASE: smile3
       CHROME: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@v4
@@ -21,7 +21,7 @@ jobs:
       - name: Preview
         run: |
           for f in studio/*.js cases/smile/*.js render.mjs; do node --check "$f"; done
-          times="1.27 3.06 4.4 6.18 7.87 10.15 12.54 14.62 16.63 18.37 20.26 22.22 24.21 25.7 27.27 29.37 32.62 34.74 37.22 39.01 41.23 44.25 46.68 48.91 52.45 53.51 55.9 58.71 61.87 63.77 65.96 67.28 68.67 69.97 71.11 73.32 75.86 77.65 79.18 82.23 86 88.69 90.51 91.91 93.72 96.18 98.41 100.27 103.16 105.63 107.99 20.9 23.57 31.02"
+          times="1.38 3.04 5.04 7.04 9.04 11.04 13.04 15.38 17.04 19.04 21.04 23.04 25.04 27.04 29.04 31.04 33.04 35.04 37.04 39.04 41.04 43.04 45.04 46.74 49.04 51.52 53.04 55.04 57.04 59.04 61.04 63.04 65.04 67.04 69.04 71.04 73.04 75.04 77.04 79.04 81.04 83.04 85.04 87.04 89.04 91.04 93.62 95.46 97.04 99.04 101.35 63.56 49.56 60.68"
           node render.mjs check $times
           python3 -m pip install --quiet pillow
           python3 - $times <<'PY'
@@ -35,33 +35,9 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: smile2-frames
+          name: smile3-frames
           path: |
             renders/episode.jpg
             renders/frames
           retention-days: 14
-      - name: Encode 1080x1920
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
-          node render.mjs movie
-          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 renders/test.mp4)" = 3277
-          ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames,duration renders/test.mp4
-          ffmpeg -loglevel error -i renders/test.mp4 -vf 'fps=1/4,scale=216:384,tile=5x6' -frames:v 1 -q:v 2 renders/movie.jpg
-      - uses: actions/upload-artifact@v4
-        with:
-          name: smile2-film
-          path: |
-            renders/test.mp4
-            renders/movie.jpg
-          retention-days: 14
-
-
-
-
-
-
-
-
-
 
