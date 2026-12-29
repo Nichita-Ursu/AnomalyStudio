@@ -65,7 +65,7 @@ window.clue23=function(c,n,u,t){
   for(let j=-5;j<=10;j++)plank(-208,72*j,855,72,j)
   // Reflected window and boots, underneath the varnish.
   p('M17 326H330L465 840H-185Z',g(0,347,0,595,'#fedc8f22','#bdd9e395','#4e6d9080'))
-  c.save();c.globalAlpha=.86;boots();c.restore()
+  c.save();c.globalAlpha=n==='gun'?.48:n==='reflect'?.5+.36*s:.86;boots();c.restore()
   for(let j=5;j<10;j++){
    r(-210,j*72-1,846,2,'#2d1826a0');r(-210,j*72+1,846,1,'#ffdcaa88')
    for(let i=0;i<18;i++)r(i*27-58,j*72+3+i*17%67,21+i*12%50,.8,i%2?'#5c392d6a':'#ffdb9848')
@@ -185,9 +185,10 @@ window.clue23=function(c,n,u,t){
    thumb(-196,102,.94);thumb(198,81,.91,-1)
   },.026)
  }else if(n==='slip'||n==='lily'){
-  const z=n==='slip'?2.0+.72*s:3.61+2.03*s
-  at(270,415,z,()=>{c.translate(-201-(n==='lily'?52:0),-82-(n==='lily'?13:0));photo()},Math.PI+.042)
+  const z=n==='slip'?2.0+.72*s:3.25+2.73*s
+  at(270,415,z,()=>{c.translate(-201-(n==='lily'?-30-22*s:0),-82-(n==='lily'?-13:0));photo()},Math.PI+.042)
   if(n==='lily')halo(260,365,260,'#fff69827')
  }
  c.restore()
 }
+

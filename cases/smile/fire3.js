@@ -151,12 +151,12 @@ window.fire23=function(c,n,u,t){
  p('M0 260L57 343L119 239L165 288L189 219H288L249 334L293 312V229H0Z','#9bb8c388',white)
  fog(187,488,100)
  let q=S(.10,.91),lift=S(.11,.56),j=S(.72,1)
- let x=95+199*q,y=509-102*lift+86*j,wx=x+139+10*lift,wy=y-24-94*lift
+ let x=95+199*q,y=509-102*lift+86*j,wx=x+163+8*lift,wy=y+51-9*lift
  p('M624 71Q504 110 480 234L467 450L401 712L601 790Z','#1b293b')
  sleeve(617,213,wx+43,wy-27,56,true,true)
  // Vetrov's neck, shoulders and near arm follow the same pulling point.
- coat(x,y,1.43,1.14-.12*lift+.43*j,'three',.76-.55*lift+.63*j,.025*sin(13*u))
- let X=x-92,Y=y+7
+ coat(x,y,1.43,1.07-.19*lift+.37*j,'three',.76-.55*lift+.63*j,.025*sin(13*u))
+ let X=x-80,Y=y+25
  let a=atan2(wy-Y,wx-X)+Math.acos(min(1,hypot(wx-X,wy-Y)/322))
  let ex=X+161*cos(a),ey=Y+161*sin(a)
  sleeve(X,Y,ex,ey,46);sleeve(ex,ey,wx,wy,39,false,true)
@@ -223,3 +223,4 @@ window.fire23=function(c,n,u,t){
  }
  c.restore()
 }
+

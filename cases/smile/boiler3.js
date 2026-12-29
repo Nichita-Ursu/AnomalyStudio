@@ -161,8 +161,8 @@ window.boiler23=function(c,n,u,t){
  head(c,15,-375,123,'profile',{stress:.94,blink:shock,gazeY:.81,cool:.62,tilt:-.16+.14*shock})
  end()
  // The junction between wrist and fingertips is in floor coordinates, not in lens coordinates.
- let sx=x-252*sin(f),sy=y-252*cos(f),wx=362-34*down-36*shock,wy=579+63*down+12*shock
- segment(sx,sy,wx+138,wy-58,45,...coat);segment(wx+138,wy-58,wx,wy,39,...coat,true)
+ let sx=x-252*sin(f),sy=y-252*cos(f),wx=351-39*down-36*shock,wy=574+84*down+12*shock
+ segment(sx,sy,wx+112,wy-73,45,...coat);segment(wx+112,wy-73,wx,wy,39,...coat,true)
  at(wx,wy,1,.018)
  p('M20 -31Q-15 -37 -41 -21L-74 24L-63 50Q-52 56 -39 35L-27 25Q-17 38 -4 27L21 23Z',g(0,-27,0,45,'#f2bd92','#b77257'),'#66332c')
  p('M-16 14L-33 59Q-45 72 -52 56L-47 32','#dc946b','#723833')
@@ -226,4 +226,5 @@ window.boiler23=function(c,n,u,t){
  }
  r(0,0,540,960,'#2860990d');end()
 }
+
 
