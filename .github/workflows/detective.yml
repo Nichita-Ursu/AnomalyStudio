@@ -21,13 +21,13 @@ jobs:
       - name: Preview
         run: |
           for f in studio/*.js cases/smile/*.js render.mjs; do node --check "$f"; done
-          times="20.20 20.60 21.10 21.56 22.42 23.10 23.70 24.54 24.96 25.74 28.80 31.24 32.20 32.64 33.00 33.26 33.56 33.84 40.56 41.24 41.84 44.86 49.60 55.00 60.38 60.90 61.36 61.68 83.26 95.72"
+          times="1.27 3.06 4.4 6.18 7.87 10.15 12.54 14.62 16.63 18.37 20.26 22.22 24.21 25.7 27.27 29.37 32.62 34.74 37.22 39.01 41.23 44.25 46.68 48.91 52.45 53.51 55.9 58.71 61.87 63.77 65.96 67.28 68.67 69.97 71.11 73.32 75.86 77.65 79.18 82.23 86 88.69 90.51 91.91 93.72 96.18 98.41 100.27 103.16 105.63 107.99 20.9 23.57 31.02"
           node render.mjs check $times
           python3 -m pip install --quiet pillow
           python3 - $times <<'PY'
           from PIL import Image
           import sys
-          board=Image.new("RGB",(1188,1760))
+          board=Image.new("RGB",(1188,3168))
           for i,t in enumerate(sys.argv[1:]):
               with Image.open(f"renders/frames/check-{t}.png") as frame:
                   board.paste(frame.resize((198,352),Image.Resampling.LANCZOS), (198*(i%6),352*(i//6)))
@@ -35,11 +35,33 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: smile2-test
+          name: smile2-frames
           path: |
             renders/episode.jpg
-
+            renders/frames
           retention-days: 14
+      - name: Encode 1080x1920
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          node render.mjs movie
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 renders/test.mp4)" = 3277
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames,duration renders/test.mp4
+          ffmpeg -loglevel error -i renders/test.mp4 -vf 'fps=1/4,scale=216:384,tile=5x6' -frames:v 1 -q:v 2 renders/movie.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smile2-film
+          path: |
+            renders/test.mp4
+            renders/movie.jpg
+          retention-days: 14
+
+
+
+
+
+
+
 
 
 
