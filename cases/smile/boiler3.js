@@ -148,8 +148,8 @@ window.boiler23=function(c,n,u,t){
  let x=580-51*down-32*shock,y=610+7*down+62*shock
  if(n==='blow'){
  let q=S(.04,.29)-S(.34,.72)
- let X=565-282*q,Y=109+264*q
- segment(675,76,498,177+62*q,61,...black);segment(498,177+62*q,X,Y,54,...black)
+ let X=565-361*q,Y=109+272*q
+ segment(675,76,462,177+62*q,61,...black);segment(462,177+62*q,X,Y,54,...black)
  knuckle(X,Y,1.72,2.58,true)
  }
  oval(486,786,147,22,'#04091399')
@@ -226,5 +226,6 @@ window.boiler23=function(c,n,u,t){
  }
  r(0,0,540,960,'#2860990d');end()
 }
+
 
 
