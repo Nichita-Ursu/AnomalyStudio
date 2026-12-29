@@ -185,7 +185,7 @@ window.car22=(ctx,n,u,t)=>{
  at(397,628+102*s,1.04,()=>{mask();fx20.thumb(81,36,.83,-1)},.22+.27*s)
  snow(t)
  }else{
- let crack=n==='crack',touch=n==='touch',cx=crack?101:touch?319:270,cy=crack?392-22*s:touch?382:418,zoom=crack?2.91+.39*s:touch?2.32:1
+ let crack=n==='crack',touch=n==='touch',cx=crack?101:touch?319:270,cy=crack?392-22*s:touch?359:418,zoom=crack?2.91+.39*s:touch?2.32:1
  at(270,424,zoom,()=>{
  c.translate(-cx,-cy)
  box(-60,-160,660,1330,g(0,-170,450,1000,'#0a0e19','#6687a2','#233954','#0d1324'))
@@ -199,7 +199,7 @@ window.car22=(ctx,n,u,t)=>{
  mask()
  if(n==='compare'){let d=A(.65,.97);fx20.thumb(82+162*d,45+247*d,.85,-1)}
  if(touch){
- let j=A(.17,.79),x=-59+16*j,y=-95+119*j+132*A(.82,1),d=1-A(0,.23)+A(.79,1)
+ let j=A(.17,.79),x=-76+46*j,y=-97+42*j+15*A(.82,1),d=1-A(0,.23)+A(.79,1)
  o(x+5,y+7,15,12,'#42171744')
  at(x+122*d,y,.86,finger,-.07-.1*j)
  }
@@ -210,3 +210,4 @@ window.car22=(ctx,n,u,t)=>{
  c.restore()
 }
 })()
+

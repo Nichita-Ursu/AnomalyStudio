@@ -21,13 +21,13 @@ jobs:
       - name: Preview
         run: |
           for f in studio/*.js cases/smile/*.js render.mjs; do node --check "$f"; done
-          times="1.04 3.04 5.04 7.04 9.04 11.04 13.04 15.04 17.04 19.04 21.04 23.04 25.04 27.04 29.04 31.04 33.5 35.04 37.04 39.04 41.04 43.04 45.04 47.04 49.6 51.04 53.04 55.04 57.7 59.04 61.04 63.04 65.04 67.04 69.04 71.04 73.04 75.04 77.04 79.04 81.04 83.74 85.6 87.04 89.04 91.04 93.04 95.04 97.04 98.88 101.35 21.7 24.4 32.56"
+          times="20.20 20.60 21.10 21.56 22.42 23.10 23.70 24.54 24.96 25.74 28.80 31.24 32.20 32.64 33.00 33.26 33.56 33.84 40.56 41.24 41.84 44.86 49.60 55.00 60.38 60.90 61.36 61.68 83.26 95.72"
           node render.mjs check $times
           python3 -m pip install --quiet pillow
           python3 - $times <<'PY'
           from PIL import Image
           import sys
-          board=Image.new("RGB",(1188,3168))
+          board=Image.new("RGB",(1188,1760))
           for i,t in enumerate(sys.argv[1:]):
               with Image.open(f"renders/frames/check-{t}.png") as frame:
                   board.paste(frame.resize((198,352),Image.Resampling.LANCZOS), (198*(i%6),352*(i//6)))
@@ -35,9 +35,11 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: smile2-frames
+          name: smile2-test
           path: |
             renders/episode.jpg
-            renders/frames
+
           retention-days: 14
+
+
 

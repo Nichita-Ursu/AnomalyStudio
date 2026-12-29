@@ -68,7 +68,7 @@ function cell(){
  round(-189,-333,378,664,40,'#a8b2bd');round(-185,-330,370,658,38,'#090e19');round(-174,-316,348,630,26,g(0,-316,0,300,'#294056','#132131','#0c1422'))
  round(-57,-314,114,23,15,'#0a1019')
  clip(-169,-280,338,570,()=>{
- let d=n==='price'?90*(1-s):n==='advance'?0:n==='receipt'?-169*s:-169
+ let d=n==='price'?130-84*s:n==='advance'?0:n==='receipt'?-169*s:-169
  at(0,d,1,()=>{
  w('23 ЯНВАРЯ',0,-242,16,pale)
  round(-143,-209,288,103,15,'#223e51');w('Стоимость заказа',0,-175,18,pale);w('2 000 000 ₽',0,-131,32,light)
@@ -77,7 +77,7 @@ function cell(){
  round(-136,y-36,280,90,12,'#1f5457');w(j?'21:12   •   Остаток':'10:03   •   Аванс',2,y-7,18,'#aee3da')
  w('1 000 000 ₽',0,y+33,29,'#e6ffec')}
  round(-145,34,288,151,12,'#080e1c');glow(-10,118,97,'#485577b0');porcelain21(c,-14,112,.47)
- w('00:17',101,162,16,'#fff');p('M-107 96L-107 131L-78 113Z','#ffffffc8')
+ w('00:29',101,162,16,'#fff');p('M-107 96L-107 131L-78 113Z','#ffffffc8')
  if(n==='proof'){round(-146,315,292,83,12,'#264655');w('Получено  ✓✓',0,365,22,jade)}
  })})
  thumb(-160,92,1.14);thumb(158,176-151*(n==='receipt'?s:0),1.06,-1)
@@ -95,14 +95,14 @@ function env(x,y,b,a,lift=0){
 const dues=['850 000','1 000 000','600 000','1 200 000','750 000']
 function ledger(q){
  r(-224,-190,448,405,'#101b2a');r(-223,-188,446,55,'#2c4959')
- w('ОКОНЧАТЕЛЬНЫЕ ПЛАТЕЖИ',0,-153,21,'#d6e4e3')
+ w(n==='one'?'ПОЛУЧАТЕЛЬ':'ОКОНЧАТЕЛЬНЫЕ ПЛАТЕЖИ',n==='one'?83:0,-153,21,'#d6e4e3')
  for(let j=0;j<5;j++){let y=-81+50*j,show=S(q,j*.15,j*.15+.18)
  r(-208,y-31,416,46,j%2?'#182838':'#142334')
  r(87,y-29,115*show,41,'#216456')
- w(['6214','8019','3351','6408','2366'][j],-160,y,21,pale,'monospace')
- w(dues[j],-29,y,21,light,'monospace')
- w('→',63,y,22,jade);w('0417',144,y,23,show>.25?'#f3e3a2':'#aac3c7','monospace')}
- w('Данные восстановлены  •  5 строк',0,188,17,'#a5c7ce')
+ if(n!=='one')w(['6214','8019','3351','6408','2366'][j],-160,y,21,pale,'monospace')
+ w(dues[j],n==='one'?4:-29,y,21,light,'monospace')
+ w('→',n==='one'?72:63,y,22,jade);w('0417',144,y,23,show>.25?'#f3e3a2':'#aac3c7','monospace')}
+ if(n!=='one')w('Данные восстановлены  •  5 строк',0,188,17,'#a5c7ce')
 }
 function laptop(){
  table();at(266,438,1,()=>{
@@ -131,9 +131,9 @@ function scene(){
  switch(n){
  case 'victim':table21(c,'grin',.15+.62*s,T);break
  case 'stairs':raid21(c,'catch',.25+.75*u,T);r(0,0,540,960,'#679bb63b');break
- case 'corpse':table21(c,'outage',.07+.83*u,T);break
+ case 'corpse':table21(c,'outage',.07+.83*u,T);if(u>.39&&u<.75)glow(323,389,487,'#e6c59640');break
  case 'forest':lens(342,453,1.64+s*.2,()=>hunt22(c,'chase',u*.49,T));break
- case 'price':case 'advance':case 'receipt':case 'proof':cell();break
+ case 'price':case 'advance':case 'receipt':case 'proof':{if(n==='advance')lens(268,376,1.19+.29*s,cell);else if(n==='proof')lens(267,377,1.12+.16*s,cell);else cell();break}
  case 'report':lens(272,402,1+.119*s,bodycam);break
  case 'realize':street();face(229,135,2540,'three');glow(274,671,338,'#83d6ff60');snow();break
  case 'replay':mask21(c,'adjust',s,T);r(0,0,540,960,'#9daaf61c');round(46,108,247,44,6,'#0a1020d9');dot(70,130,6,'#ed5e4e');w('02 МАРТА    •    КОТОВ',180,136,17,light);break
@@ -149,18 +149,18 @@ function scene(){
  case 'dawn':dusk();face(251,207,1593,'three',.56);officeSet(c,true);at(313,647-49*s,1,()=>{r(-170,-91,346,247,k);r(-165,-88,336,238,'#374658');dot(0,32,13,pale);glow(0,-104,207,'#a4d6e735')});break
  case 'broken':laptop();break
  case 'data':{
- if(u<.53){dusk();face(227,133,2241,'three');glow(224,696,452,'#7ddeff42');r(0,610+23*s,540,348,'#15202b')}
+ if(u<.44){dusk();face(227,133,2241,'three');glow(224,696,452,'#7ddeff42');r(0,610+23*s,540,348,'#15202b')}
  else{table();at(270,430,1.09,()=>ledger(0))}
  break}
  case 'payments':case 'one':{
  table();let one=n==='one'
- lens(one?368:270,419,one?1.25+.42*s:1+.079*s,()=>at(270,417,1,()=>{ledger(one?1:s);thumb(one?174:-149,one?144-94*s:-29+175*s,.8,one?-1:1)}))
+ lens(one?356:270,419,one?1.14+.34*s:1+.079*s,()=>at(270,417,1,()=>{ledger(one?1:s);thumb(one?174:-149,one?144-94*s:-29+175*s,.8,one?-1:1)}))
  break}
  case 'photos':table();contacts(u);thumb(378,732-125*s,.93,-1);break
  case 'buyers':case 'sixth':{
  let last=n==='sixth'
  if(last){dusk();face(259,126,2608,'three',.54-.99*s);glow(263,565,354,'#ffe49822');break}
- table();contacts(1);at(270,626,1,()=>{r(-184,-37,368,77,'#152233');w('5 заказчиков   /   1 убийца',0,12,23,light)});for(let j=0;j<5;j++){dot(182+44*j,674,8,j<1+4.9*u?gold:k)}
+ table();contacts(1);at(270,626,1,()=>{r(-184,-37,368,77,'#152233');w('5 ЗАКАЗЧИКОВ',0,12,23,light)});for(let j=0;j<5;j++){dot(182+44*j,674,8,j<1+4.9*u?gold:k)}
  break}
  case 'count':{
  table()
@@ -175,7 +175,7 @@ function scene(){
  },.08*sin(9*j))}
  thumb(421,674-121*s,.95,-1);break}
  case 'anna':table();at(269,449,1,()=>{file();if(Math.abs(1-2*s)>.02)at(-207,-269,1-2*s,()=>{r(0,-10,426,556,'#943f33');if(s<.5)w('ДЕЛО 01',195,194,37,light,'serif')},0,1);thumb(181-322*s,106,.89,-1);},-.031);break
- case 'jewel':table();at(266,462,1.34,()=>{file();glow(60,-7,31+13*s,'#ffd4b7ad')},.028);break
+ case 'jewel':table();at(239,470,1.56+.68*s,()=>{file();glow(60,-7,31+13*s,'#ffd4b7ad');c.beginPath();c.ellipse(60,-7,19,22,-.12,0,6.283*S(u,.28,.74));c.strokeStyle='#9a252d';c.lineWidth=2.2;c.stroke()},.028);break
  case 'missing':{
  table();at(270,410,.98,()=>{card(-221,-252,442,513);w('ДАТА                 ПЕРЕВОД',0,-197,20,k);r(-187,-177,374,2,k)
  for(let j=0;j<6;j++){let y=-124+56*j;if(!j)r(-192,y-32,389*S(u,.26,.57),46,'#d68d698a')

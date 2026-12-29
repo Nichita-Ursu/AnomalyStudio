@@ -39,7 +39,7 @@ r(0,0,540,960,g(0,0,0,960,'#0b1727','#465b72','#1f3040','#18202a'))
  let z=(a/(2*PI)+100)%1,f=max(0,(z-.31)/.69),lift=sin(PI*f)**2
  Fx=104-668*z+668*f*f*(3-2*f);Fy=(floor-y)/k-25-lift*(219-143*f)
  roll=lift*(2.41-3.1*f)
- if(fly){
+ if(shot==='pin'){const stance=S(.29,.8);Fx=j?81-36*stance:-128+35*stance;Fy=(floor-y)/k-25;roll=0}else if(fly){
  let h=S(.10,.47),release=S(.74,1)
  Fx=j?88+8*h:-108-102*h+68*release;Fy=j?275-178*h+175*release:Math.min((808-y)/k-25,275-204*S(.26,.55)+166*release);roll=j?-.1*h:.78*h
  }else if(landing){
@@ -59,9 +59,9 @@ r(0,0,540,960,g(0,0,0,960,'#0b1727','#465b72','#1f3040','#18202a'))
  let travel=-cos(a-.92)*.85-.28
  let ex=123*sin(travel),ey=-209+123*cos(travel)
  let wx=ex+122*sin(travel+1.83),wy=ey+122*cos(travel+1.83)
- if(fly){ex=j?-113:115;ey=-141;wx=j?-208:206;wy=j?-117:-106}
+ if(shot==='pin'){const stance=S(.29,.8);Fx=j?81-36*stance:-128+35*stance;Fy=(floor-y)/k-25;roll=0}else if(fly){ex=j?-113:115;ey=-141;wx=j?-208:206;wy=j?-117:-106}
  if(landing){ex=j?-83:94;ey=-132;wx=j?-176:144;wy=j?-88:-18}
- if(shot==='pin'){ex=106;ey=-150;wx=213;wy=-162}
+ if(shot==='pin'){ex=vet?22:70;ey=vet?-93:-127;wx=vet?122:138;wy=vet?-137:-184}
   let clr=vet?blue:leather
  limb(2,-209,ex,ey,38,...clr);limb(ex,ey,wx,wy,31,...clr)
  fist(wx+13,wy-9,-.5)
@@ -202,7 +202,7 @@ if(shot==='jump'){
 }else if(shot==='lights'||shot==='pin'){
  const back=shot==='pin',L=(a)=>S(a,a+.04)-S(a+.13,a+.17),on=back?.23:L(.155)+L(.54)
  grove(0)
- at(back?659:285,back?556:542,back?1.27:.80+.11*u)
+ at(back?631:285,back?556:542,back?1.27:.80+.11*u)
  e(0,186,321,43,'#0c1522af')
  for(let j of [-1,1]){at(0,0,j,0,1);r(150,59,62,134,I);r(87,-218,18,52,I);r(87,-219,21,4,M)
  p('M145 -89L222 -121Q269 -119 246 -80L165 -67Z','#233954');end()}
@@ -224,14 +224,14 @@ if(shot==='jump'){
  end()}
  end()
  if(back){
- let grab=S(.04,.44),push=S(.4,.77),bounce=sin(PI*S(.68,.92)),X=208+93*push-12*bounce,Y=635+19*sin(PI*push)
+ let grab=S(.04,.44),push=S(.4,.77),bounce=sin(PI*S(.68,.92)),X=208+121*push-12*bounce,Y=635+19*sin(PI*push)
  let V=X-202-199*(1-grab)+28*push
  floor=989
  figure(X,Y,1.2,false,0,.13+.2*push)
  figure(V,Y-16,1.22,true,0,.16+.21*grab)
- let wx=X-26-167*(1-grab)+50*push,wy=Y-234+64*(1-grab),sx=V+87,sy=Y-252,ex=sx+56,ey=sy+99
+ let wx=X-35-167*(1-grab)+34*push,wy=Y-202+64*(1-grab),sx=V+87,sy=Y-252,ex=sx+56,ey=sy+99
  limb(sx,sy,ex,ey,44,...blue);limb(ex,ey,wx,wy,39,...blue)
- at(wx,wy,1.27,.16-.48*grab)
+ at(wx,wy,.93,.16-.48*grab)
  p('M-22 -19L12 -48Q19 -55 22 -43L17 -23L48 -19L54 15L19 25L-20 22Z','#c7895f')
  for(let j=0;j<4;j++){
  at(11,-20+11*j,1-j*.061,.09*grab*j)
@@ -244,3 +244,4 @@ if(shot==='jump'){
 }
 r(0,0,540,960,'#2f459019');c.restore()
 }
+
